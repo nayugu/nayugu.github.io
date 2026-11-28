@@ -20,7 +20,7 @@ Hi! I'm a CS + Math student at Northeastern. I'm most drawn to computer vision a
 - Email: [gu.nat@northeastern.edu](mailto:gu.nat@northeastern.edu)
 - LinkedIn: [linkedin.com/in/nayugu](https://www.linkedin.com/in/nayugu/)
 - GitHub: [github.com/nayugu](https://github.com/nayugu)
-- Coursework: [classes I've taken](/coursework.html)
+- Coursework: [my classes](/coursework.html)
 {% comment %}
 - CV: [PDF](/files/cv.pdf)
 {% endcomment %}
