@@ -60,15 +60,15 @@ groups:
         about: >-
           Focuses on probability theory. Topics include sample space; conditional probability and independence; discrete and continuous probability distributions for one and for several random variables; expectation; variance; special distributions including binomial, Poisson, and normal distributions; law of large numbers; and central limit theorem. Also introduces basic statistical theory including estimation of parameters, confidence intervals, and hypothesis testing.
 
-      - name: "MATH 2341 Differential Equations and Linear Algebra for Engineering"
-        when: "Spring 2026"
-        about: >-
-          Studies ordinary differential equations, their applications, and techniques for solving them including numerical methods (through computer labs using MS Excel and MATLAB), Laplace transforms, and linear algebra. Topics include linear and nonlinear first- and second-order equations and applications include electrical and mechanical systems, forced oscillation, and resonance. Topics from linear algebra, such as matrices, row-reduction, vector spaces, and eigenvalues/eigenvectors, are developed and applied to systems of differential equations. Prior completion of Calculus 2 is strongly recommended.
-
       - name: "MATH 2321 Calculus 3 for Science and Engineering"
         when: "Fall 2025"
         about: >-
           Extends the techniques of calculus to functions of several variables; introduces vector fields and vector calculus in two and three dimensions. Topics include lines and planes, 3D graphing, partial derivatives, the gradient, tangent planes and local linearization, optimization, multiple integrals, line and surface integrals, the divergence theorem, and theorems of Green and Stokes with applications to science and engineering and several computer lab projects. Prior completion of Calculus 2 is strongly recommended.
+
+      - name: "MATH 2341 Differential Equations and Linear Algebra for Engineering"
+        when: "Spring 2026"
+        about: >-
+          Studies ordinary differential equations, their applications, and techniques for solving them including numerical methods (through computer labs using MS Excel and MATLAB), Laplace transforms, and linear algebra. Topics include linear and nonlinear first- and second-order equations and applications include electrical and mechanical systems, forced oscillation, and resonance. Topics from linear algebra, such as matrices, row-reduction, vector spaces, and eigenvalues/eigenvectors, are developed and applied to systems of differential equations. Prior completion of Calculus 2 is strongly recommended.
 
   - name: Human Movement Science
     courses:
