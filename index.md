@@ -15,7 +15,7 @@ title: About
 
 # Hi, I'm Nathan
 
-Hi! I'm a CS + Math student at Northeastern. I'm most drawn to computer vision and animation. I like making things I can see. The hardest part of animating is movement, especially human movement. I also love learning how the body works, so I'm studying human movement science. Robotics is where those two worlds meet. Thanks for checking out my profile :)
+Hi! I'm a CS + Math student at Northeastern. I'm most drawn to computer vision and animation. I like making things I can see. I also love learning how the body works, so I'm studying human movement science. Robotics is where those two worlds meet. Thanks for checking out my profile :)
 
 - Email: [gu.nat@northeastern.edu](mailto:gu.nat@northeastern.edu)
 - LinkedIn: [linkedin.com/in/nayugu](https://www.linkedin.com/in/nayugu/)
