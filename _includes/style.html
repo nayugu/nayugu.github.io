@@ -50,14 +50,20 @@
     text-underline-offset: 3px;
     transition: text-decoration-color 0.2s;
   }
-  .page p a:hover,
-  .page li a:hover,
   .page p a:focus-visible,
   .page li a:focus-visible {
     text-decoration-color: currentColor !important;
   }
+  /* Hover effects only on devices that really hover (mouse/trackpad). On
+     touch screens a tap "sticks" as hover until you tap elsewhere. */
+  @media (hover: hover) {
+    .page p a:hover,
+    .page li a:hover { text-decoration-color: currentColor !important; }
+  }
 
   /* ---------- Theme switch (top right) ---------- */
+  /* One button: click anywhere to flip; the highlight slides to the
+     active icon. aria-checked="true" means dark. */
   .theme-switch {
     position: absolute;
     top: 16px;
@@ -66,24 +72,51 @@
     display: flex;
     gap: 2px;
     padding: 3px;
+    border: 0;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.12);
-  }
-  .theme-switch button {
     font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-switch:focus-visible { outline: 2px solid #f4f4f4; outline-offset: 2px; }
+  /* --seg is the width of each half. Desktop shows the words "Light / Dark";
+     phones show sun/moon icons in narrower halves so it doesn't crowd the header. */
+  .theme-switch { --seg: 50px; }
+  .theme-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: var(--seg);
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: transform 0.25s ease;
+  }
+  .theme-switch[aria-checked="true"] .theme-thumb { transform: translateX(calc(var(--seg) + 2px)); }
+  .theme-icon {
+    position: relative; /* sit above the sliding thumb */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--seg);
+    height: 28px;
     font-size: 0.78rem;
     color: #f4f4f4;
-    background: transparent;
-    border: 0;
-    padding: 5px 12px;
-    border-radius: 999px;
-    opacity: 0.65;
-    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
   }
-  .theme-switch button:hover { opacity: 0.9; }
-  .theme-switch button[aria-pressed="true"] {
-    background: rgba(255, 255, 255, 0.22);
-    opacity: 1;
+  .theme-icon svg { width: 16px; height: 16px; display: none; }
+  @media (max-width: 600px) {
+    .theme-switch { --seg: 28px; }
+    .theme-icon svg { display: block; }
+    .theme-label { display: none; }
+  }
+  @media (hover: hover) { .theme-switch:hover .theme-icon { opacity: 0.8; } }
+  .theme-switch[aria-checked="false"] .theme-icon[data-icon="light"],
+  .theme-switch[aria-checked="true"] .theme-icon[data-icon="dark"] { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-thumb, .theme-icon { transition: none; }
   }
 
   /* ---------- Page content ---------- */
@@ -150,9 +183,11 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 6px 18px rgba(0,0,0,0.06);
     transition: transform 0.2s, box-shadow 0.2s;
   }
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1), 0 10px 28px rgba(0,0,0,0.1);
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1), 0 10px 28px rgba(0,0,0,0.1);
+    }
   }
   .card:focus-within {
     outline: 2px solid #0071e3;
@@ -251,9 +286,9 @@
     padding-right: 14px !important;
   }
   /* Hover just brightens the white text (the theme turns it accent blue) */
-  .nav-links .nav-link:hover {
-    opacity: 0.85;
-    color: inherit !important;
+  .nav-links .nav-link:hover { color: inherit !important; }
+  @media (hover: hover) {
+    .nav-links .nav-link:hover { opacity: 0.85; }
   }
 
   /* ---------- Footer: copyright only ---------- */
@@ -285,23 +320,19 @@
     padding: 4px 0;
     transition: color 0.2s;
   }
-  .back-link:hover,
   .back-link:focus-visible { color: var(--back-link-hover) !important; }
   .back-link svg { transition: transform 0.2s; }
-  .back-link:hover svg { transform: translateX(-3px); }
+  @media (hover: hover) {
+    .back-link:hover { color: var(--back-link-hover) !important; }
+    .back-link:hover svg { transform: translateX(-3px); }
+  }
 
   /* ---------- Coursework page: one row per course, click to expand ---------- */
   .course-group { margin-bottom: 2.75rem; }
-  /* Group heading as a small, muted, uppercase label: it stands apart from
-     the course names by style rather than size or indent, so everything
-     keeps one clean left edge. */
   .page .course-group h2 {
-    font-size: 0.8rem;
+    font-size: 1.2rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--back-link);
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.4rem;
   }
   .course { border-bottom: 1px solid rgba(128, 128, 128, 0.18); }
   .course-row {
@@ -309,18 +340,21 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding: 0.7rem 0;
+    padding: 0.7rem 0 0.7rem 4px; /* indent text only; divider lines stay full width */
     font-size: 1.05rem;
   }
-  summary.course-row { cursor: pointer; list-style: none; }
+  summary.course-row { cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
   summary.course-row::-webkit-details-marker { display: none; }
   .course-name {
     font-weight: 500;
     transition: transform 0.2s ease;
   }
   /* Hover: the course name eases a few px right, semester + chevron darken */
-  summary.course-row:hover .course-name,
   summary.course-row:focus-visible .course-name { transform: translateX(5px); }
+  @media (hover: hover) {
+    summary.course-row:hover .course-name { transform: translateX(5px); }
+    summary.course-row:hover .course-when { color: var(--back-link-hover); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .course-name { transition: none; }
   }
@@ -334,9 +368,8 @@
     white-space: nowrap;
   }
   .course-when svg { transition: transform 0.2s; }
-  summary.course-row:hover .course-when { color: var(--back-link-hover); }
   details.course[open] .course-when svg { transform: rotate(180deg); }
-  .course-about { padding: 0 0 0.9rem; }
+  .course-about { padding: 0 0 0.9rem 4px; }
   .page .course-about p {
     font-size: 1rem;
     margin: 0 0 0.5em;
@@ -365,9 +398,23 @@
   }
 </style>
 
-<div class="theme-switch" role="group" aria-label="Color theme">
-  <button type="button" data-theme-choice="light">Light</button>
-  <button type="button" data-theme-choice="dark">Dark</button>
+<div class="theme-switch-wrap"><!-- a block wrapper keeps Markdown pages from wrapping the button in <p> -->
+<button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark theme" title="Switch light / dark theme">
+  <span class="theme-thumb" aria-hidden="true"></span>
+  <span class="theme-icon" data-icon="light" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <span class="theme-label">Light</span>
+  </span>
+  <span class="theme-icon" data-icon="dark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <span class="theme-label">Dark</span>
+  </span>
+</button>
 </div>
 
 <script>
@@ -382,22 +429,20 @@
     if (s === "light" || s === "dark") { return s; }
     return systemDark.matches ? "dark" : "light";
   }
-  function sync() {
-    var choice = current();
-    document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-choice") === choice));
-    });
-  }
   var sw = document.querySelector(".theme-switch");
-  if (sw) { document.body.appendChild(sw); }
-  document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var c = b.getAttribute("data-theme-choice");
+  function sync() {
+    if (sw) { sw.setAttribute("aria-checked", String(current() === "dark")); }
+  }
+  if (sw) {
+    document.body.appendChild(sw.parentNode); // move the wrapper, so no empty element is left behind
+    // Click anywhere on the switch to flip to the other theme.
+    sw.addEventListener("click", function () {
+      var c = current() === "dark" ? "light" : "dark";
       try { localStorage.setItem("theme", c); } catch (e) {}
       if (window.applyTheme) { window.applyTheme(c); }
       sync();
     });
-  });
+  }
   function reapply() {
     document.querySelectorAll("dark-mode-toggle").forEach(function (t) { t.remove(); });
     if (window.applyTheme) { window.applyTheme(saved()); }
