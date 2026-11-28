@@ -1,0 +1,49 @@
+title: Nathan Gu
+author: Nathan Gu
+webmaster_email: gu.nat@northeastern.edu
+description: "Vision & Robotics | CS & Math at Northeastern"
+
+remote_theme: matthewygu/camino
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-octicons
+  - jekyll-sitemap
+  - jekyll-feed
+
+copyright: "© 2026 Nathan Gu. All rights reserved."
+
+navigation:
+  - name: "About"
+    link: "/index.html"
+  - name: "Work"
+    link: "/work.html"
+
+camino:
+  doc_img_url: "/images/cwp/"
+  cover_img_url: "/images/covers/"
+  nav_profile:
+    img_url: "images/linkedin_photo.png"
+    flat: false
+  theme:
+    font: 'Inter'
+    navbar: '#000000'
+    body:
+      light: '#ffffff'
+      dark: '#212121'
+    accent:
+      light:
+        standard: "#0071e3"
+        highlight: "#0077ed"
+      dark:
+        standard: "#2997ff"
+        highlight: "#47a6ff"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: 'highlight'
+
+url: "https://nayugu.github.io"
