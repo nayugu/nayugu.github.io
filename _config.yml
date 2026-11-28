@@ -16,8 +16,9 @@ copyright: "© 2026 Nathan Gu. All rights reserved."
 navigation:
   - name: "About"
     link: "/index.html"
-  - name: "Work"
-    link: "/work.html"
+  # Work is hidden until the Work section is overhauled. Uncomment to bring it back.
+  # - name: "Work"
+  #   link: "/work.html"
 
 camino:
   doc_img_url: "/images/cwp/"
