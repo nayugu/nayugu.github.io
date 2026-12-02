@@ -408,25 +408,13 @@
     font-weight: 400;
     color: var(--back-link);
   }
-  /* Page title with the legend at the right end of the same line, sharing
-     the right edge with the status labels (on phones: under the title) */
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 1.5rem;
-  }
+  /* Legend: under the page title, left-aligned */
   .page .project-header .course-legend {
-    margin: 0 0 0 auto;
+    margin: 0;
     font-size: 0.9rem;
     color: var(--back-link);
-    white-space: nowrap;
   }
   .course-legend span { font-size: var(--course-mark-size); margin-right: 0.15em; }
-  @media (max-width: 600px) {
-    /* On phones the title fills the line, so the legend sits under it, left-aligned */
-    .page .project-header .course-legend { margin-left: 0; }
-  }
   .visually-hidden {
     position: absolute !important;
     width: 1px; height: 1px;
