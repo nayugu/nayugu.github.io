@@ -1,0 +1,253 @@
+# ============================================================
+#  COURSES  →  shown on /coursework.html
+#  Settings (current term, section order, ...) are in _data/coursework.yml
+# ============================================================
+#
+#  To add a course, copy one entry below and change it. That's all.
+#  Order in this file doesn't matter: the page sorts courses itself.
+#
+#    subject:      e.g. CS
+#    number:       e.g. 5330
+#    title:        e.g. Pattern Recognition and Computer Vision
+#                  (put it in "quotes" if it contains a colon)
+#    section:      must match a section name in _data/coursework.yml
+#    term:         Spring / Summer A / Summer B / Fall + year, e.g. Fall 2026
+#                  (whether it's shown, and its label, follow from the
+#                  settings in _data/coursework.yml)
+#    description:  catalog description, shown when the row is clicked.
+#                  Leave it empty ("") to make the row not clickable.
+# ------------------------------------------------------------
+
+# ---------------- Machine Learning ----------------
+
+- subject: CS
+  number: 7150
+  title: Deep Learning
+  section: Machine Learning
+  term: Fall 2027
+  description: >-
+    Introduces deep learning, including the statistical learning framework, empirical risk minimization, loss function selection, fully connected layers, convolutional layers, pooling layers, batch normalization, multilayer perceptrons, convolutional neural networks, autoencoders, U-nets, residual networks, gradient descent, stochastic gradient descent, backpropagation, autograd, visualization of neural network features, robustness and adversarial examples, interpretability, continual learning, and applications in computer vision and natural language processing. Assumes students already have a basic knowledge of machine learning, optimization, linear algebra, and statistics.
+
+- subject: CS
+  number: 5330
+  title: Pattern Recognition and Computer Vision
+  section: Machine Learning
+  term: Fall 2026
+  description: >-
+    Introduces fundamental techniques for low-level and high-level computer vision. Examines image formation, early processing, boundary detection, image segmentation, texture analysis, shape from shading, photometric stereo, motion analysis via optic flow, object modeling, shape description, and object recognition (classification). Discusses models of human vision (gestalt effects, texture perception, subjective contours, visual illusions, apparent motion, mental rotations, and cyclopean vision). Requires knowledge of linear algebra.
+
+- subject: CS
+  number: 5180
+  title: Reinforcement Learning and Sequential Decision Making
+  section: Machine Learning
+  term: Spring 2027
+  description: >-
+    Introduces reinforcement learning and the underlying computational frameworks and the Markov decision process framework. Covers a variety of reinforcement learning algorithms, including model-based, model-free, value function, policy gradient, actor-critic, and Monte Carlo methods. Examines commonly used representations including deep learning representations and approaches to partially observable problems. Students are expected to have a working knowledge of probability and linear algebra, to complete programming assignments, and to complete a course project that applies some form of reinforcement learning to a problem of interest.
+
+- subject: EECE
+  number: 5644
+  title: Introduction to Machine Learning and Pattern Recognition
+  section: Machine Learning
+  term: Spring 2027
+  description: >-
+    Studies machine learning (the study and design of algorithms that enable computers/machines to learn from experience/data). Covers a range of algorithms, focusing on the underlying models between each approach. Emphasizes the foundations to prepare students for research in machine learning. Topics include Bayes decision theory, maximum likelihood parameter estimation, model selection, mixture density estimation, support vector machines, neural networks, probabilistic graphics models, and ensemble methods (boosting and bagging). Offers students an opportunity to learn where and how to apply machine learning algorithms and why they work.
+
+# ---------------- Robotics ----------------
+
+- subject: EECE
+  number: 5554
+  title: Robotics Sensing and Navigation
+  section: Robotics
+  term: Fall 2027
+  description: >-
+    Examines the actual sensors and mathematical techniques for robotic sensing and navigation with a focus on sensors such as cameras, sonars, and laser scanners. These are used in association with techniques and algorithms for dead reckoning and visual inertial odometry in conjunction with GPS and inertial measurement units. Covers Kalman filters and particle filters as applied to the SLAM problem. A large component of the class involves programming in both the ROS and LCM environments with real field robotics sensor data sets. Labs incorporate real field sensors and platforms. Culminates with both an individual design project and a team-based final project of considerable complexity.
+
+- subject: ME
+  number: 3460
+  title: Robot Dynamics and Control
+  section: Robotics
+  term: Spring 2027
+  description: >-
+    Covers fundamental components and mechanisms of robotic systems and their multidisciplinary nature. Introduces the robot’s kinematics, dynamics, and control. Presents a quick overview of forward and inverse kinematics, robot dynamics, as well as path planning and control techniques. Topics also include dynamic modeling and analysis of mechanically, electrically, and magnetically driven hydraulic and pneumatic drives; kinematics and motion analysis of linkages; as well as sensing technologies (e.g., position, linear and angular displacements, velocity and acceleration, force and torque sensors) used in robotic systems. Presents kinematics and control of automatic machinery and manufacturing processes, automatic assembly, and inspection robotic systems as representative examples.
+
+- subject: EECE
+  number: 2160
+  title: "Embedded Design: Enabling Robotics"
+  section: Robotics
+  term: Summer A 2027
+  description: >-
+    Introduces the basics of digital design and programming for embedded systems through an integrated lecture and lab course. Covers digital design, object-oriented programming, using Linux, and controlling physical devices via software. The lab portion of this course offers hands-on experience at developing hardware and software to control a robotic device via an embedded systems platform.
+
+# ---------------- Human Movement Science ----------------
+
+- subject: PT
+  number: 3500
+  title: Motor Control of Human Movement
+  section: Human Movement Science
+  term: Fall 2028
+  description: >-
+    Covers two broad areas that impact the human movement system: motor control and motor learning. Examines neural, behavioral, and physical mechanisms that contribute to the control of movement in humans. Focuses on motor control in healthy persons, with some discussion of alterations associated with musculoskeletal and neural impairment. Examines factors that influence the learning of new motor skills (motor learning) as a result of practice and/or experience.
+
+- subject: PT
+  number: 3400
+  title: Human Kinesiology
+  section: Human Movement Science
+  term: Spring 2027
+  description: >-
+    Studies normal movement through the analysis of muscle and joint function. Introduces fundamental examples of pathokinesiology, aberrant motions, and gait and posture. Emphasizes the analysis of the major joints and regions of the body.
+
+- subject: BIOL
+  number: 2219
+  title: Integrated Anatomy and Physiology 2
+  section: Human Movement Science
+  term: Fall 2029
+  description: >-
+    Continues BIOL 2217. Presents the structure and function of the human endocrine, reproductive, cardiovascular, respiratory, urinary, and digestive systems as well as the regulation of metabolism and body temperature.
+
+- subject: BIOL
+  number: 2217
+  title: Integrated Anatomy and Physiology 1
+  section: Human Movement Science
+  term: Fall 2026
+  description: >-
+    Introduces students to integrated human anatomy and physiology. Focuses on structure and function of cells and tissues. Presents the anatomy and physiology of skin, bones, muscles, blood, and the nervous system.
+
+# ---------------- Mathematics ----------------
+
+- subject: MATH
+  number: 5110
+  title: Applied Linear Algebra and Matrix Analysis
+  section: Mathematics
+  term: Fall 2027
+  description: >-
+    Offers a robust introduction to the basic results of linear algebra on real and complex vector spaces with applications to differential equations and Markov chains. Introduces theoretical results along the way, along with matrix analysis, eigenvalue analysis, and spectral decomposition. Includes a significant computational component, focused on applications of linear algebra to mathematical modeling.
+
+- subject: MATH
+  number: 4581
+  title: Statistics and Stochastic Processes
+  section: Mathematics
+  term: Summer B 2027
+  description: >-
+    Continues topics introduced in MATH 3081. The first part of the course covers classical procedures of statistics including the t-test, linear regression, and the chi-square test. The second part provides an introduction to stochastic processes with emphasis on Markov chains, random walks, and Brownian motion, with applications to modeling and finance.
+
+- subject: MATH
+  number: 3331
+  title: Differential Geometry
+  section: Mathematics
+  term: Fall 2026
+  description: >-
+    Studies differential geometry, focusing on curves and surfaces in 3D space. The material presented here can serve as preparation for a more advanced course in Riemannian geometry or differential topology.
+
+- subject: MATH
+  number: 3275
+  title: Advanced Group Theory
+  section: Mathematics
+  term: Fall 2028
+  description: >-
+    Serves as an accelerated introduction to the theory of groups, intended for students who wish to take a more advanced version of MATH 3175. Prior knowledge of group theory is not assumed. Introduces homomorphisms, subgroups, normal subgroups, quotient groups, and group actions, illustrated with a variety of examples. Subsequent topics include the class equation, simple groups, the Sylow theorems, and their applications to the classification of finite simple groups. Discusses classical matrix groups, with an emphasis on SU(2) and SO(3) as fundamental examples, and introduces the notion of a Lie algebra. Develops representation theory of finite groups and its correspondence to the representation theory of compact Lie groups sketched, again using SU(2) as an example. Students not meeting course prerequisites may seek permission of instructor.
+
+- subject: MATH
+  number: 3081
+  title: Probability and Statistics
+  section: Mathematics
+  term: Spring 2026
+  description: >-
+    Focuses on probability theory. Topics include sample space; conditional probability and independence; discrete and continuous probability distributions for one and for several random variables; expectation; variance; special distributions including binomial, Poisson, and normal distributions; law of large numbers; and central limit theorem. Also introduces basic statistical theory including estimation of parameters, confidence intervals, and hypothesis testing.
+
+- subject: MATH
+  number: 2341
+  title: Differential Equations and Linear Algebra for Engineering
+  section: Mathematics
+  term: Spring 2026
+  description: >-
+    Studies ordinary differential equations, their applications, and techniques for solving them including numerical methods (through computer labs using MS Excel and MATLAB), Laplace transforms, and linear algebra. Topics include linear and nonlinear first- and second-order equations and applications include electrical and mechanical systems, forced oscillation, and resonance. Topics from linear algebra, such as matrices, row-reduction, vector spaces, and eigenvalues/eigenvectors, are developed and applied to systems of differential equations. Prior completion of Calculus 2 is strongly recommended.
+
+- subject: MATH
+  number: 2331
+  title: Linear Algebra
+  section: Mathematics
+  term: Summer B 2026
+  description: >-
+    Uses the Gauss-Jordan elimination algorithm to analyze and find bases for subspaces such as the image and kernel of a linear transformation. Covers the geometry of linear transformations: orthogonality, the Gram-Schmidt process, rotation matrices, and least squares fit. Examines diagonalization and similarity, and the spectral theorem and the singular value decomposition. Is primarily for math and science majors; applications are drawn from many technical fields. Computation is aided by the use of software such as Maple or MATLAB, and graphing calculators.
+
+- subject: MATH
+  number: 2321
+  title: Calculus 3 for Science and Engineering
+  section: Mathematics
+  term: Fall 2025
+  description: >-
+    Extends the techniques of calculus to functions of several variables; introduces vector fields and vector calculus in two and three dimensions. Topics include lines and planes, 3D graphing, partial derivatives, the gradient, tangent planes and local linearization, optimization, multiple integrals, line and surface integrals, the divergence theorem, and theorems of Green and Stokes with applications to science and engineering and several computer lab projects. Prior completion of Calculus 2 is strongly recommended.
+
+# ---------------- Computer Science ----------------
+
+- subject: CS
+  number: 4991
+  title: Research
+  section: Computer Science
+  term: Fall 2028
+  description: >-
+    Offers an opportunity to conduct research under faculty supervision. May be repeated up to three times.
+
+- subject: CS
+  number: 4535
+  title: Professional Practicum Capstone
+  section: Computer Science
+  term: Fall 2029
+  description: >-
+    Offers students an opportunity to expand skills in real-world application development and team collaboration within an experiential learning structure. Involves students in industry-specific projects designed to integrate into an industry partner’s intellectual property portfolio. Projects focus on software design and development and also include written components that align with the partner’s standards and reference relevant prior work. Students engage in a structured process of milestones and feedback cycles with peers; instructors; and, as appropriate, industry partners to refine project outcomes.
+
+- subject: CS
+  number: 3800
+  title: Theory of Computation
+  section: Computer Science
+  term: Fall 2028
+  description: >-
+    Introduces the theory behind computers and computing aimed at answering the question, “What are the capabilities and limitations of computers?” Covers automata theory, computability, and complexity. The automata theory portion includes finite automata, regular expressions, nondeterminism, nonregular languages, context-free languages, pushdown automata, and noncontext-free languages. The computability portion includes Turing machines, the Church-Turing thesis, decidable languages, and the Halting theorem. The complexity portion includes big-O and small-o notation, the classes P and NP, the P vs. NP question, and NP-completeness.
+
+- subject: CS
+  number: 3650
+  title: Computer Systems
+  section: Computer Science
+  term: Fall 2027
+  description: >-
+    Introduces the basic design of computing systems, computer operating systems, and assembly language using a RISC architecture. Describes caches and virtual memory. Covers the interface between assembly language and high-level languages, including call frames and pointers. Covers the use of system calls and systems programming to show the interaction with the operating system. Covers the basic structures of an operating system, including application interfaces, processes, threads, synchronization, interprocess communication, deadlock, memory management, file systems, and input/output control.
+
+- subject: CS
+  number: 3100
+  title: Program Design and Implementation 2
+  section: Computer Science
+  term: Spring 2026
+  description: >-
+    Builds on foundations introduced in CS 2100 to examine program design at increasing scales of complexity. Reviews abstraction, encapsulation, inheritance, and interfaces in statically typed object-oriented languages. Presents a comparative approach to software design patterns and paradigms, including object-oriented and functional programming. Offers students an opportunity to obtain a deeper understanding of the principles of program design including interface design, test-driven development, graphical design notations, reusable software components, and open-source ecosystems. Illustrates the impact of design-time decisions on software correctness including accessibility, changeability, performance, reusability, and privacy. Students collaborate throughout the semester to design and implement a large software project.
+
+- subject: CS
+  number: 3000
+  title: Algorithms and Data
+  section: Computer Science
+  term: Fall 2026
+  description: >-
+    Introduces the basic principles and techniques for the design, analysis, and implementation of efficient algorithms and data representations. Discusses asymptotic analysis and formal methods for establishing the correctness of algorithms. Considers divide-and-conquer algorithms, graph traversal algorithms, and optimization techniques. Introduces information theory and covers the fundamental structures for representing data. Examines flat and hierarchical representations, dynamic data representations, and data compression. Concludes with a discussion of the relationship of the topics in this course to complexity theory and the notion of the hardness of problems.
+
+- subject: CS
+  number: 2800
+  title: Logic and Computation
+  section: Computer Science
+  term: Fall 2029
+  description: >-
+    Introduces formal logic and its connections to computer and information science. Offers an opportunity to learn to translate statements about the behavior of computer programs into logical claims and to gain the ability to prove such assertions both by hand and using automated tools. Considers approaches to proving termination, correctness, and safety for programs. Discusses notations used in logic, propositional and first order logic, logical inference, mathematical induction, and structural induction. Introduces the use of logic for modeling the range of artifacts and phenomena that arise in computer and information science.
+
+- subject: CS
+  number: 2100
+  title: Program Design and Implementation 1
+  section: Computer Science
+  term: Fall 2025
+  description: >-
+    Builds on prior introductory programming experience (from inside or outside Northeastern University) to examine the fundamentals of program design and implementation. Studies design of data- and object-oriented programs including common patterns; use of data structures; and underlying principles such as abstraction, encapsulation, inheritance, and interfaces. Introduces common software engineering practices such as test-driven development, version control, development environments, and good programming habits. Students practice using these design principles by writing medium-sized applications and using data science libraries. Covers skills needed to identify and respond to ethical challenges that arise in the program design process.
+
+- subject: CS
+  number: 1800
+  title: Discrete Structures
+  section: Computer Science
+  term: Fall 2025
+  description: >-
+    Introduces the mathematical structures and methods that form the foundation of computer science. Studies structures such as sets, tuples, sequences, lists, trees, and graphs. Discusses functions, relations, ordering, and equivalence relations. Examines inductive and recursive definitions of structures and functions. Discusses principles of proof such as truth tables, inductive proof, and basic logic. Also covers the counting techniques and arguments needed to estimate the size of sets, the growth of functions, and the space-time complexity of algorithms.

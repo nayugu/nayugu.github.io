@@ -2,10 +2,20 @@
 layout: default
 ---
 {% comment %}
-  Builds the Coursework page from _data/coursework.yml.
-  You shouldn't need to edit this file — edit _data/coursework.yml instead.
+  Builds the Coursework page from _data/courses.yml (the courses) and
+  _data/coursework.yml (the settings). You shouldn't need to edit this file.
+  The sorting/labeling logic lives in _includes/coursework/.
 {% endcomment %}
-{% assign cw = site.data.coursework %}
+{%- assign cw = site.data.coursework -%}
+{%- assign cw_min = cw.min_courses_to_stand_alone | default: 2 -%}
+{%- assign cw_grad = cw.graduate_from_number -%}
+{%- assign cw_joiner = cw.merged_title_joiner | default: " & " -%}
+{%- include coursework/term.html term=cw.current_term -%}
+{%- assign cw_now = cwt_index -%}
+{%- include coursework/term.html term=cw.last_registered_term -%}
+{%- assign cw_last = cwt_index -%}
+{%- assign cw_preview = false -%}
+{%- if jekyll.environment != "production" and cw.show_planned_locally -%}{%- assign cw_preview = true -%}{%- endif -%}
 {% include style.html %}
 <style>
   .nav-links .nav-link[href$="index.html"] {
@@ -23,50 +33,77 @@ layout: default
         About
       </a>
     </nav>
+    <div class="title-row">
     <h1>{{ page.title }}</h1>
+    {%- assign cw_any_grad = false -%}
+    {%- if cw_grad -%}
+      {%- for c in site.data.courses -%}
+        {%- assign cwg_num = c.number | plus: 0 -%}
+        {%- if cwg_num >= cw_grad -%}
+          {%- include coursework/status.html course=c -%}
+          {%- if cws_status == "done" or cws_status == "current" or cws_status == "registered" or cws_status == "planned" and cw_preview -%}{%- assign cw_any_grad = true -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if cw_any_grad %}
+    <p class="course-legend"><span aria-hidden="true">†</span> Graduate level</p>
+    {%- endif %}
+    </div>
   </header>
 
-  {% for g in cw.groups %}
+  {% if jekyll.environment != "production" %}
+  {%- comment -%} Only on your computer: lists problems in the settings or courses, if any. {%- endcomment -%}
+  {%- capture cw_problems -%}
+    {%- if cw_now < 0 %}<li>current_term “{{ cw.current_term }}” isn't a valid term.</li>{% endif -%}
+    {%- if cw_last < 0 %}<li>last_registered_term “{{ cw.last_registered_term }}” isn't a valid term.</li>{% endif -%}
+    {%- for c in site.data.courses -%}
+      {%- assign cwp_sec = cw.sections | where: "name", c.section -%}
+      {%- if cwp_sec.size == 0 %}<li>{{ c.subject }} {{ c.number }}: no section named “{{ c.section }}”, so it isn't shown.</li>{% endif -%}
+      {%- include coursework/status.html course=c -%}
+      {%- if cws_status == "invalid" %}<li>{{ c.subject }} {{ c.number }}: term “{{ c.term }}” isn't valid, so it isn't shown.</li>{% endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if cw_problems != "" %}
+  <div class="local-preview"><strong>Fix in _data:</strong><ul>{{ cw_problems }}</ul></div>
+  {%- endif %}
+  {% endif %}
+
+  {%- for s in cw.sections -%}
+    {%- if s.parent -%}
+      {%- comment -%} A child section shows on its own only if it's big enough; otherwise its parent takes it in. {%- endcomment -%}
+      {%- include coursework/sorted.html section=s.name -%}
+      {%- if cwk_count >= cw_min %}
   <section class="course-group">
-    <h2>{{ g.name }}</h2>
-    {% for c in g.courses %}
-    {% if c.about %}
-    <details class="course">
-      <summary class="course-row">
-        <span class="course-name">{{ c.name }}</span>
-        <span class="course-when" data-term="{{ c.when }}">{{ c.when }}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </summary>
-      <div class="course-about">{{ c.about | markdownify }}</div>
-    </details>
-    {% else %}
-    <div class="course">
-      <div class="course-row">
-        <span class="course-name">{{ c.name }}</span>
-        <span class="course-when" data-term="{{ c.when }}">{{ c.when }}</span>
-      </div>
-    </div>
-    {% endif %}
-    {% endfor %}
+    <h2>{{ s.name }}</h2>
+    {%- include coursework/rows.html section=s.name %}
   </section>
-  {% endfor %}
+      {%- endif -%}
+    {%- else -%}
+      {%- include coursework/sorted.html section=s.name -%}
+      {%- assign cwm_total = cwk_count -%}
+      {%- assign cwm_title = "" -%}
+      {%- if cwk_count > 0 -%}{%- assign cwm_title = s.name -%}{%- endif -%}
+      {%- assign cwm_children = "" -%}
+      {%- for k in cw.sections -%}
+        {%- if k.parent == s.name -%}
+          {%- include coursework/sorted.html section=k.name -%}
+          {%- if cwk_count > 0 and cwk_count < cw_min -%}
+            {%- assign cwm_total = cwm_total | plus: cwk_count -%}
+            {%- assign cwm_children = cwm_children | append: k.name | append: "|" -%}
+            {%- if cwm_title == "" -%}{%- assign cwm_title = k.name -%}{%- else -%}{%- assign cwm_title = cwm_title | append: cw_joiner | append: k.name -%}{%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if cwm_total > 0 %}
+  <section class="course-group">
+    <h2>{{ cwm_title }}</h2>
+    {%- include coursework/rows.html section=s.name -%}
+    {%- assign cwm_list = cwm_children | split: "|" -%}
+    {%- for k in cwm_list -%}{%- include coursework/rows.html section=k -%}{%- endfor %}
+  </section>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor %}
 
   {{ content }}
 </div>
-
-<script>
-/* Current semester shows "In progress", future ones "Registered" (you can only
-   register one term ahead); past semesters keep their date. Uses the visitor's
-   date, so the labels never go stale. */
-(function () {
-  var months = { Spring: [0, 3], Summer: [4, 7], Fall: [8, 11] }; // Jan–Apr, May–Aug, Sep–Dec
-  var now = new Date();
-  document.querySelectorAll("[data-term]").forEach(function (el) {
-    var m = /(Spring|Summer|Fall)\s+(\d{4})/.exec(el.getAttribute("data-term"));
-    if (!m) { return; }
-    var y = +m[2], r = months[m[1]];
-    var start = new Date(y, r[0], 1), end = new Date(y, r[1] + 1, 1);
-    var label = now < start ? "Registered" : now < end ? "In progress" : "";
-    if (label) { el.firstChild.textContent = label; }
-  });
-})();
-</script>
