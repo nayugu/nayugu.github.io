@@ -16,17 +16,22 @@ last_registered_term: Spring 2027
 #   subject_order: (optional) these subjects come first, in this order;
 #                  any other subject comes after them, all tied.
 #   parent:        (optional) the name of a section without a parent.
-#                  If this section has fewer than min_courses_to_stand_alone
-#                  courses showing, it folds into the parent section,
-#                  after the parent's courses, titled "Parent & This".
+#                  When this section folds in, its courses go after the
+#                  parent's, under one heading: "Parent & This".
+#   fold_into_parent: (with parent) when to fold in:
+#                  always     – always one section with the parent
+#                  when_small – only if fewer than min_courses_to_stand_alone
+#                               courses are showing (the default)
+#                  never      – always its own section
 sections:
   - name: Machine Learning
     subject_order: [CS, EECE]
   - name: Robotics
     parent: Machine Learning
+    fold_into_parent: always
+  - name: Mathematics
   - name: Human Movement Science
     subject_order: [PT, BIOL]
-  - name: Mathematics
   - name: Computer Science
 
 min_courses_to_stand_alone: 2
@@ -50,6 +55,6 @@ term_display:
 
 # ---- Local preview ------------------------------------------
 # When you run the site on your computer (jekyll serve), also show planned
-# courses, marked "Planned", under a "Local preview" banner.
+# courses, marked "Planned" (a "Local preview" badge shows in the header).
 # The live site never shows them. Set to false to preview the live page.
 show_planned_locally: true

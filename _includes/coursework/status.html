@@ -13,5 +13,5 @@
 {%- elsif cwt_index <= cw_last -%}
   {%- assign cws_status = "registered" -%}{%- assign cws_label = "Registered" -%}
 {%- else -%}
-  {%- assign cws_status = "planned" -%}{%- assign cws_label = "Planned · " | append: cwt_label -%}
+  {%- assign cws_status = "planned" -%}{%- assign cws_label = "Planned" -%}
 {%- endif -%}

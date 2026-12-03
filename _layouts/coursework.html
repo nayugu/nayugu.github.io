@@ -70,7 +70,11 @@ layout: default
     {%- if s.parent -%}
       {%- comment -%} A child section shows on its own only if it's big enough; otherwise its parent takes it in. {%- endcomment -%}
       {%- include coursework/sorted.html section=s.name -%}
-      {%- if cwk_count >= cw_min %}
+      {%- assign cwf_mode = s.fold_into_parent | default: "when_small" -%}
+      {%- assign cwf_alone = false -%}
+      {%- if cwf_mode == "never" and cwk_count > 0 -%}{%- assign cwf_alone = true -%}{%- endif -%}
+      {%- if cwf_mode == "when_small" and cwk_count >= cw_min -%}{%- assign cwf_alone = true -%}{%- endif -%}
+      {%- if cwf_alone %}
   <section class="course-group">
     <h2>{{ s.name }}</h2>
     {%- include coursework/rows.html section=s.name %}
@@ -85,7 +89,11 @@ layout: default
       {%- for k in cw.sections -%}
         {%- if k.parent == s.name -%}
           {%- include coursework/sorted.html section=k.name -%}
-          {%- if cwk_count > 0 and cwk_count < cw_min -%}
+          {%- assign cwf_mode = k.fold_into_parent | default: "when_small" -%}
+          {%- assign cwf_fold = false -%}
+          {%- if cwf_mode == "always" -%}{%- assign cwf_fold = true -%}{%- endif -%}
+          {%- if cwf_mode == "when_small" and cwk_count < cw_min -%}{%- assign cwf_fold = true -%}{%- endif -%}
+          {%- if cwk_count > 0 and cwf_fold -%}
             {%- assign cwm_total = cwm_total | plus: cwk_count -%}
             {%- assign cwm_children = cwm_children | append: k.name | append: "|" -%}
             {%- if cwm_title == "" -%}{%- assign cwm_title = k.name -%}{%- else -%}{%- assign cwm_title = cwm_title | append: cw_joiner | append: k.name -%}{%- endif -%}
