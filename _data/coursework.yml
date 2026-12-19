@@ -8,7 +8,7 @@
 # courses in current_term show "In progress",
 # courses after it, up to last_registered_term, show "Registered".
 # Anything later is planned: kept in courses.yml but not on the site.
-current_term: Fall 2026
+current_term: Spring 2027
 last_registered_term: Spring 2027
 
 # ---- Sections -----------------------------------------------
