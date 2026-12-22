@@ -20,15 +20,18 @@
 #  The example page (localhost:4000/projects/example/) shows all of it rendered.
 # ================================================================
 layout: project
-title: "LURN: Lightweight Uncertainty-Aware Refinement of Semi-Global Matching"        # the browser-tab title
+title: Drone Landing        # the browser-tab title
 # Under the title, like a paper's venue: where and when (course, lab, or event)
 venue: Northeastern University, CS 5330, Fall 2026
 # Only for a project with collaborators (you first, as first author):
 # authors: Nathan Gu, Jane Doe
-links:                    # optional links under the title
-  - label: Report
-    url: lurn_report.pdf
-
+# links:                    # optional links under the title
+#   - label: Report
+#     url: report.pdf        # a file in this folder, or any URL
+#   - label: Code
+#     url: https://github.com/...
+#   Each link gets an icon from its URL (GitHub, PDF, YouTube...). To pick
+#   one yourself, add  icon: github | paper | video | slides | data | link | none
 ---
 
 {% comment %} ------------- CHEAT SHEET (delete when done) -------------
@@ -134,43 +137,11 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
   solo. Someone who stops reading here should know what you did and how
   well it worked. {% endcomment %}
 
-  Two cameras can measure depth the way two eyes do: by comparing where each
-  point appears in the left and right images. Semi-Global Matching (SGM), a fast
-  classical method used in cars and robots, gets this right for most pixels, but makes predictable mistakes. Deep
-  networks are far more accurate, but much heavier. LURN sits in between: a
-  small network that fixes SGM's mistakes instead of throwing them away, and
-  says how confident it is about every pixel.
-
-  On the KITTI driving benchmark, LURN has 46% fewer badly wrong pixels than SGM
-  with its standard cleanup, while adding only about 6% to the running time with
-  the network on a GPU. Its confidence also finds errors far better than SGM's
-  own consistency check.
-
-  This was a solo project, selected as one of the course's four most innovative projects
-  among 48 teams.
-
 ## Problem
 
 {% comment %} Why does it matter, and why is it hard? What existing approaches
   (or the obvious solution) do, the specific gap they leave, and what you
   set out to do about it. {% endcomment %}
-
-  Deep stereo networks are accurate but heavy, so robots and cars often still use classical methods. A landmark example is Semi-Global Matching, or SGM for short. It is fast and mostly accurate. But it has two problems:
-  
-  First, it makes predictable mistakes on textureless regions, reflective surfaces, and at occlusions (parts that only one camera can see).
-
-  ![SGM's mistakes](figures/presentation/sgm-error.png)
-  *SGM's mistakes: warmer = larger mistake*
-  
-  Second, it cannot tell you where those mistakes are. SGM throws out pixels it considers unreliable, which creates holes, and importantly, every remaining pixel is expected to be correct, even though many wrong pixels still remain! Undetected errors like this are dangerous in cars.
-
-  ![Holes in SGM's output](figures/presentation/sgm-holes.png)
-  *Red = hole in SGM's output*
-
-  Therefore, given a pair of images, we have two goals for our output:
-
-  1. Predict a corrected disparity map with no holes
-  2. Estimate a per-pixel uncertainty, a measure of which pixels you can trust
 
 ## Approach
 
@@ -179,12 +150,6 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
   this should beat the baseline or the obvious solution. Then each key
   design choice, one ### each, named after the choice: what you chose, the
   alternative you didn't, and why (with evidence where you have it). {% endcomment %}
-
-  Given a rectified stereo pair, SGM outputs a disparity map and a boolean mask marking invalid pixels. Our baseline, SGM's classical post-processing, applies a stricter filter on the disparity map and throws out more pixels.
-
-  LURN replaces the post-processing step. It takes SGM's output and the left image as input, and produces a correction and uncertainty. 
-
-  ![LURN model architecture](figures/pipeline.pdf)
 
 ## Results
 
@@ -205,5 +170,3 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
   further. A short paragraph that closes the page. {% endcomment %}
 
 {% comment %} Optional: deep-dive material in an appendix (see the cheat sheet). {% endcomment %}
-
-The most prominent limitation of LURN is that it doesn't handle fine detail well. It can flag error-prone regions but has trouble with
