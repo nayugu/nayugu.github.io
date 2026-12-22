@@ -3,6 +3,7 @@ author: Nathan Gu
 webmaster_email: gu.nat@northeastern.edu
 description: "ML & Vision | Computer Science & Mathematics at Northeastern"
 show_tagline: false   # true shows the description under your name in the header
+og_image: /images/preview.png   # the picture when a page is shared (LinkedIn, iMessage...)
 
 remote_theme: matthewygu/camino
 

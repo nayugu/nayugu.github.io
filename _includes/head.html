@@ -9,7 +9,8 @@
       Link previews: the card LinkedIn, iMessage, Slack, and others show when
       someone shares a page. Title and description come from the page; the
       picture is, in order: the page's  image:  in its front matter, the
-      project's card thumbnail in _data/work.yml, then your profile photo.
+      project's card thumbnail in _data/work.yml, then og_image in
+      _config.yml (the site-wide preview card).
       For a project, a wide picture (about 1200 x 630) previews best.
     {% endcomment %}
     {% assign og_title = page.title %}
@@ -26,7 +27,7 @@
         {% endif %}
       {% endfor %}
     {% endunless %}
-    {% assign og_img = og_img | default: site.camino.nav_profile.img_url %}
+    {% assign og_img = og_img | default: site.og_image | default: site.camino.nav_profile.img_url %}
     {% unless og_img contains "://" %}{% assign og_img = og_img | prepend: "/" | replace: "//", "/" | absolute_url %}{% endunless %}
     <meta name="description" content="{{ og_desc | strip_html | escape }}">
     <meta property="og:title" content="{{ og_title | escape }}">
