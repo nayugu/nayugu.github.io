@@ -54,6 +54,7 @@ url: "https://nayugu.github.io"
 # local_only and move the Work link from local_navigation up to navigation.
 local_only:
   - projects/example
+  - projects/example-2
   - work.md
 
 local_navigation:

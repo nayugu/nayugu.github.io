@@ -20,7 +20,15 @@
 #              /projects/<folder-name>/   (or any outside URL)
 #    image:    (optional) Thumbnail. A plain file name like hero.jpg
 #              means "the file in that project's folder".
-#              Leave it out for a plain gray box.
+#              Leave it out for a plain gray box. Every thumbnail is
+#              shown as the same wide 16:9 box, cropped to fit; a wide
+#              picture (about 1600 x 900) fits best.
+#    image_position: (optional) Which part of the picture to keep when
+#              it's cropped: top, bottom, left, right, or center
+#              (the default). E.g.  image_position: top
+#    short_title: (optional) A shorter name for the previous/next links
+#              between projects, e.g. "LURN" for a long title. Without
+#              it, a long title is cut off with "…".
 #
 #  To add a project page: copy the folder projects/_template/,
 #  rename the copy (e.g. projects/my-thing/), then add a card below
@@ -47,3 +55,21 @@ projects:
 
 research:
   # None yet. The Research section stays hidden until you add an entry here.
+
+# ------------------------------------------------------------
+#  LOCAL-ONLY CARDS  (your local preview only; never published)
+# ------------------------------------------------------------
+#  The two example pages, so you can try previous/next and the edge
+#  arrows on your computer. They come after your real projects.
+# ------------------------------------------------------------
+
+local_projects:
+  - title: "Example page"
+    summary: "Everything a project page can do. Only on your local preview."
+    link: /projects/example/
+    image: sample-wide.jpg
+  - title: "A second example page, with a deliberately long title to test the navigation"
+    short_title: "Second example"
+    summary: "For trying navigation between projects. Only on your local preview."
+    link: /projects/example-2/
+    image: sample-b.jpg

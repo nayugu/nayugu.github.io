@@ -13,7 +13,11 @@ layout: default
 {% assign card = nil %}
 {% assign prev = nil %}
 {% assign next = nil %}
-{% for p in site.data.work.projects %}
+{% comment %} The cards, plus the local-only example cards on your local preview. {% endcomment %}
+{% assign projects = site.data.work.projects | default: "" %}
+{% if projects == "" %}{% assign projects = "" | split: "," %}{% endif %}
+{% if jekyll.environment != "production" and site.data.work.local_projects %}{% assign projects = projects | concat: site.data.work.local_projects %}{% endif %}
+{% for p in projects %}
   {% if p.link contains "://" %}{% continue %}{% endif %}
   {% assign link = p.link | append: "/" | replace: "//", "/" %}
   {% if card and next == nil %}{% assign next = p %}{% endif %}
@@ -30,6 +34,11 @@ layout: default
   }
 </style>
 {% include project-design.html %}
+
+{% comment %} The way back, always at hand: a quiet arrow in the top-left
+   corner that stays put while you read; "All work" appears beside it
+   whenever the top bar shows. {% endcomment %}
+<a class="back-float" href="{{ '/work.html' | relative_url }}" aria-label="All work"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-hidden="true">All work</span></a>
 
 {% assign sections = content | split: '<h2 id="' %}
 <div class="page">
@@ -70,22 +79,24 @@ layout: default
 
   {{ content }}
 
-  {% if card %}{% if prev or next %}
-  <nav class="project-pager" aria-label="More projects">
-    {% if prev %}
-    <a class="pager-link prev" href="{{ prev.link | append: '/' | replace: '//', '/' | relative_url }}">
+  {% comment %} The end of the page: previous and next project (in the card
+     order of _data/work.yml, once there's more than one; the left/right
+     arrow keys go there too), and below them, the way back to all work. {% endcomment %}
+  <nav class="project-pager project-end" aria-label="More projects">
+    {% if card and prev %}
+    <a class="pager-link prev" rel="prev" href="{{ prev.link | append: '/' | replace: '//', '/' | relative_url }}">
       <span class="pager-label"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</span>
-      <span class="pager-title">{{ prev.title }}</span>
+      <span class="pager-title" title="{{ prev.title | escape }}">{{ prev.short_title | default: prev.title }}</span>
     </a>
     {% else %}<span></span>{% endif %}
-    {% if next %}
-    <a class="pager-link next" href="{{ next.link | append: '/' | replace: '//', '/' | relative_url }}">
+    <a class="all-work" href="{{ '/work.html' | relative_url }}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/></svg>All work</a>
+    {% if card and next %}
+    <a class="pager-link next" rel="next" href="{{ next.link | append: '/' | replace: '//', '/' | relative_url }}">
       <span class="pager-label">Next<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="pager-title">{{ next.title }}</span>
+      <span class="pager-title" title="{{ next.title | escape }}">{{ next.short_title | default: next.title }}</span>
     </a>
-    {% endif %}
+    {% else %}<span></span>{% endif %}
   </nav>
-  {% endif %}{% endif %}
 
 </div>
 

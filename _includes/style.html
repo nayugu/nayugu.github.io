@@ -227,8 +227,12 @@
     position: relative;
     z-index: 2;
   }
+  /* Every thumbnail is the same 16:9 box, whatever the picture's shape: the
+     picture is cropped to fill it. (overflow: hidden keeps a tall picture
+     from stretching the box past 16:9.) */
   .card-thumb {
     aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: var(--thumb-background);
   }
   /* .main: outrank the theme's "images are 75% wide, centered" rule,

@@ -170,6 +170,99 @@
     min-width: 100%;   /* follows the picture's width; never widens the figure */
   }
 
+  /* ---------- Back arrow, top left, always there ---------- */
+  /* The arrow stays while you read; "All work" appears beside it when the
+     top bar does, in the same style as the bar's links. */
+  .main a.back-float {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    z-index: 52;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 999px;
+    color: var(--back-link) !important;
+    text-decoration: none !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .main a.back-float svg { flex: none; }
+  .main a.back-float span { opacity: 0; transition: opacity 0.2s ease; }
+  html.top-shown .main a.back-float span { opacity: 1; }
+  .main a.back-float:focus-visible { color: var(--back-link-hover) !important; outline: 2px solid var(--back-link); outline-offset: 2px; }
+  @media (hover: hover) {
+    .main a.back-float:hover { color: var(--back-link-hover) !important; }
+  }
+  /* Phones: text can scroll under the corner, so the arrow gets the bar's frosted backing */
+  @media (max-width: 600px) {
+    .main a.back-float {
+      background: var(--body-background, #fff);
+      background: color-mix(in srgb, var(--body-background, #fff) 72%, transparent);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+  }
+  html.lightbox-open .main a.back-float { opacity: 0; pointer-events: none; }
+  html:active-view-transition .main a.back-float { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* Local preview: the badge moves to the right, beside the theme switch,
+     so the arrow has the left corner to itself */
+  .local-badge { left: auto !important; right: 148px !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .main a.back-float span { transition: none; }
+  }
+
+  /* ---------- End of the page: previous / next, then all work ---------- */
+  .project-end {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+  .project-end .pager-link { max-width: 100%; min-width: 0; grid-row: 1; }
+  /* One line per title: a long one ends in "…" instead of wrapping
+     (pointing at it shows the full title; short_title: in the card sets a
+     shorter name for these links) */
+  .project-end .pager-title {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .project-end .pager-link.prev { grid-column: 1; }
+  .project-end .pager-link.next { grid-column: 2; justify-self: end; }
+  /* Titles in a quieter weight, so the row reads as a way onward, not a heading */
+  .project-end .pager-title { font-weight: 500 !important; font-size: 1rem !important; line-height: 1.45; }
+  .project-end > span { display: none; }   /* placeholders when there's no previous/next */
+  /* All work: a small grid icon (all the projects), so it doesn't read as
+     another "previous" next to the ‹ Previous link */
+  .main .project-end a.all-work {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    margin-top: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--back-link) !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+  }
+  .main .project-end a.all-work svg { flex: none; }
+  .main .project-end a.all-work:focus-visible { color: var(--back-link-hover) !important; outline: 2px solid var(--back-link); outline-offset: 3px; border-radius: 2px; }
+  @media (hover: hover) {
+    .main .project-end a.all-work:hover { color: var(--back-link-hover) !important; }
+  }
+  /* With a single project there's no row above: all work sits on its own */
+  .project-end:not(:has(.pager-link)) { border-top: 0; padding-top: 0; }
+  .project-end:not(:has(.pager-link)) a.all-work { margin-top: 0; }
+  /* After the appendix row, its line is enough: no second divider */
+  .appendix + .project-end { border-top: 0; margin-top: 2.5rem; padding-top: 0; }
+
   /* ---------- Contents list: right margin, after the title ---------- */
   .toc { display: none !important; }
   @media (min-width: 1200px) {
@@ -228,7 +321,7 @@
   var inZone = false;
   var hideTimer = null;
   function barParts() {
-    return [".nav-header", ".theme-switch", ".local-badge"]
+    return [".nav-header", ".theme-switch", ".local-badge", ".back-float"]
       .map(function (q) { return document.querySelector(q); }).filter(Boolean);
   }
   function focused() {
@@ -300,6 +393,19 @@
       v.addEventListener("play", function () { delete v.dataset.readerPaused; });
       seen.observe(v);
     });
+  });
+
+  // Left and right arrow keys go to the previous and next project, unless
+  // the reader is typing, using a video's controls, or looking at an
+  // enlarged image.
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") { return; }
+    var t = e.target;
+    if (t.closest && t.closest("input, textarea, select, video, audio, [contenteditable], pre")) { return; }
+    if (root.classList.contains("lightbox-open")) { return; }
+    var link = document.querySelector(e.key === "ArrowLeft" ? 'a[rel="prev"]' : 'a[rel="next"]');
+    if (link) { window.location.href = link.href; }
   });
 
   // Links that leave this page for another site, or open a file (a PDF, an
