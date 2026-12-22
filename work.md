@@ -1,6 +1,4 @@
 ---
-# Hidden until the Work section is overhauled. Delete this line to publish.
-published: false
 layout: work
 title: Work
 ---

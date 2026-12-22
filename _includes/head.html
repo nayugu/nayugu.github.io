@@ -33,7 +33,7 @@
       })();
     </script>
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/camino-ghpages.css"/>
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/dracula.css"/>
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/code.css"/>
     <link href="https://fonts.googleapis.com/css?family=Crimson+Text" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -43,4 +43,15 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <meta name="theme-color" content="{{ site.camino.theme.navbar }}">
+
+    {% comment %} Math: only on pages that contain some (set by _plugins/authoring.rb). {% endcomment %}
+    {% if page.math %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
+      onload="renderMathInElement(document.body, { delimiters: [ { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false } ], throwOnError: false });"></script>
+    {% endif %}
+    {% comment %} Page-to-page transition: in the head, so the browser knows
+       about it before the page first appears. {% endcomment %}
+    {% include page-transition.html %}
 </head>

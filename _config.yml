@@ -16,9 +16,6 @@ copyright: "© 2026 Nathan Gu. All rights reserved."
 navigation:
   - name: "About"
     link: "/index.html"
-  # Work is hidden until the Work section is overhauled. Uncomment to bring it back.
-  # - name: "Work"
-  #   link: "/work.html"
 
 camino:
   doc_img_url: "/images/cwp/"
@@ -48,3 +45,15 @@ kramdown:
     css_class: 'highlight'
 
 url: "https://nayugu.github.io"
+
+# Only on your local preview (localhost:4000), never on the live site.
+# projects/example is the reference page for writing projects. The Work page
+# stays local until it has projects: to publish it, delete work.md from
+# local_only and move the Work link from local_navigation up to navigation.
+local_only:
+  - projects/example
+  - work.md
+
+local_navigation:
+  - name: "Work"
+    link: "/work.html"
