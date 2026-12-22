@@ -36,7 +36,9 @@
 # ------------------------------------------------------------
 
 projects:
-  # None yet. Add a card here for each project page.
+  title: "LURN: Lightweight Uncertainty-Aware Refinement of Semi-Global Matching"
+  link: /projects/lurn/
+  short_title: "LURN"
 
 # ------------------------------------------------------------
 #  RESEARCH  (the list below the cards)

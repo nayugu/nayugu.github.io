@@ -36,17 +36,40 @@ venue: Northeastern University, CS 5330, Fall 2026
 
 {% comment %} ------------- CHEAT SHEET (delete when done) -------------
 
-THE PAGE, LIKE A SHORT PAPER: a teaser, then Overview, Problem, Approach,
-  Results, Conclusion. Each section answers one question a skeptical
-  reader has (see the prompts below). Small projects can drop or merge
-  sections; always keep Overview and Results, and put the result first.
+THE PAGE, READER FIRST: a teaser, then Overview, Results, Approach,
+  Conclusion. Most readers (recruiters, busy professors) decide within a
+  minute whether you can do the work, and few care about the details, so
+  the proof comes first and the how comes after, for those who want it.
+  Small projects can merge sections; always keep Overview and Results.
+  Need background before the results make sense (a niche problem)? Add a
+  short ## Background after Overview. Most projects don't.
 
-FOUR RULES
+BEFORE YOU WRITE (the structure is decided before the sentences)
+  1. The message: one sentence on what you did and why it's impressive, and
+     two or three claims, each backed by a specific result. Think like the
+     reader: what would make them say "this person can do the work"?
+     Everything on the page serves these.
+  2. The teaser: the one picture or clip that shows the whole idea. Someone
+     who sees only that should understand the project.
+  3. The evidence: list every figure and table, each with the question it
+     answers.
+  4. The outline: one sentence per planned paragraph, under each heading.
+     If the outline alone tells the story, the page will too.
+
+FIVE RULES
   1. Every claim points to evidence: a number, a figure, or a demo.
   2. Every number says what it's compared against, how it's measured, and
      under what conditions.
   3. Every design choice names the alternative you didn't take, and why.
-  4. Show a failure; don't just mention one.
+  4. Explain why, not just what: after each result, a sentence on what
+     causes it.
+  5. Show a failure; don't just mention one. Falling short of a strong
+     baseline is fine when you explain where and why.
+
+AFTER A DRAFT: reread it in passes: structure (does each section do its
+  job?), then clarity (read it aloud), then precision (the same term for the
+  same thing, every number checked). Then have someone read it cold: where
+  they get confused is the most useful feedback you'll get.
 
 FORMATTING: **bold** only the key result numbers, *italic* for captions,
   `code` for literal names (files, functions, parameters), $x$ for symbols.
@@ -61,7 +84,14 @@ MATH (like LaTeX)
 
 IMAGE (put the file in this folder)
   ![What it shows](photo.jpg)
-  *Optional caption: an italic line right under the image.*
+  *Optional caption: an italic line right under the image. Write it to stand
+  on its own: someone skimming only the pictures should get the point.*
+
+PDF FIGURES (straight from a paper): write them like any image
+  ![A plot](plot.pdf)
+  ![A plot](plot.pdf#page=2)        another page of the PDF
+  They become pictures when the site is built. Needs pdftoppm on your Mac
+  once:  brew install poppler
 
 IMAGE SIZE (default is the full column width; any image scales up or down)
   ![Icon](icon.png){: width="200"}          200 pixels wide, height follows
@@ -70,8 +100,12 @@ IMAGE SIZE (default is the full column width; any image scales up or down)
   ![Icon](icon.png){: width="300" height="80"}   exact box (can stretch it)
   ![Icon](icon.png){: width="200" .pixel}   tiny pixel art: stays crisp, not blurry
 
-KEEP MEDIA SMALL: resize photos (about 2400 px on the long side is plenty)
-  and use MP4 for video, so pages load fast. GitHub rejects files over 100 MB.
+MEDIA IS SHRUNK FOR YOU: when you commit, photos and videos are made
+  web-sized (photos at most 2400 px, video 720p MP4), location and camera
+  data are removed, and iPhone HEIC/MOV files become JPG/MP4, with links in
+  this file updated. To do it by hand first:  ./shrink projects/<this-folder>
+  (add -n to preview). PDFs are left alone: they become pictures when the
+  site is built (see PDF FIGURES). Files over 50 MB stop the commit.
 
 VIDEO (an .mp4 file in this folder)
   <video src="demo.mp4" controls></video>
@@ -109,29 +143,33 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
 
 ## Overview
 
-{% comment %} What is it, and did it work? 3-4 sentences: the problem, your
-  approach in one sentence, the headline result with a number and what it's
-  compared against, and your role if it wasn't solo. Someone who stops
-  reading here should know what you did and how well it worked. {% endcomment %}
-
-## Problem
-
-{% comment %} Why does it matter, and why is it hard? What existing approaches
-  (or the obvious solution) do, the specific gap they leave, and what you
-  set out to do about it. {% endcomment %}
-
-## Approach
-
-{% comment %} How does it work? Start with one overview figure. Then each key
-  design choice, one ### each, named after the choice: what you chose, the
-  alternative you didn't, and why (with evidence where you have it). {% endcomment %}
+{% comment %} What is it, and why should anyone care? 3-5 sentences: the
+  problem in plain words (what it is, why it's hard, where existing
+  solutions fall short), what you built in one sentence, the headline result
+  with a number and what it's compared against, and your role and any
+  recognition. No jargon: a recruiter should follow every word. Someone who
+  stops reading here should know what you did and how well it worked. {% endcomment %}
 
 ## Results
 
-{% comment %} How do you know it worked? First the setup (data, hardware, or
-  test conditions), the baseline (a prior method, a requirement, or your
-  previous version), and the metric. Then the results: a figure or small
-  table, the key numbers in **bold**, and at least one case where it fails. {% endcomment %}
+{% comment %} Did it work, and how well? Mostly pictures. First one plain line
+  of setup: the data or test conditions, the baseline (a prior method, a
+  requirement, or your previous version), and what the numbers measure.
+  Then one ### per question the reader would ask (e.g. "Does it fix the
+  problem? What does it cost?"): a figure or small table, the key numbers in
+  **bold**, and a sentence on why. Show the problem and the fix side by
+  side, before and after, rather than in separate places. End with one case
+  where it fails. {% endcomment %}
+
+## Approach
+
+{% comment %} How does it work, and why should it work? For readers who want
+  the how. Start with one overview figure and a short paragraph walking
+  through it, explaining background terms where they first come up. Then
+  the intuition: why this should beat the baseline or the obvious solution.
+  Then each key design choice, one ### each, named after the choice: what
+  you chose, the alternative you didn't, and why (with evidence where you
+  have it). {% endcomment %}
 
 ## Conclusion
 

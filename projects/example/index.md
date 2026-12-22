@@ -28,20 +28,6 @@ Dollar amounts like $5 or $10 stay plain text.
 ![A smaller image](sample-a.jpg){: width="200"}
 *Any size you want: `{: width="200"}` right after the image.*
 
-## Approach
-
-Display math goes on its own lines between double dollar signs:
-
-$$
-\min_{u_{0:T-1}} \; \sum_{t=0}^{T-1} \left( x_t^\top Q\, x_t + u_t^\top R\, u_t \right)
-\quad \text{s.t.} \quad x_{t+1} = A x_t + B u_t
-$$
-
-- Lists work, with math inside: $Q \succeq 0$, $R \succ 0$
-- Numbered lists too: start lines with `1.`
-
-{% include row.html images="sample-a.jpg, sample-b.jpg" caption="Two images side by side, from one line." %}
-
 ## Results
 
 A video from the page's folder:
@@ -55,6 +41,20 @@ def lqr_cost(x, u, Q, R):
     return x @ Q @ x + u @ R @ u
     # more comments; testing a lonnnnnnnnnnnnngggggggggggggggggggg commmmmmmmmmmmmmmemeeeeeeeeennnnnnnnnnnnnttttttttttttttttt
 ```
+
+## Approach
+
+Display math goes on its own lines between double dollar signs:
+
+$$
+\min_{u_{0:T-1}} \; \sum_{t=0}^{T-1} \left( x_t^\top Q\, x_t + u_t^\top R\, u_t \right)
+\quad \text{s.t.} \quad x_{t+1} = A x_t + B u_t
+$$
+
+- Lists work, with math inside: $Q \succeq 0$, $R \succ 0$
+- Numbered lists too: start lines with `1.`
+
+{% include row.html images="sample-a.jpg, sample-b.jpg" caption="Two images side by side, from one line." %}
 
 ## Conclusion
 

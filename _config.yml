@@ -55,8 +55,13 @@ url: "https://nayugu.github.io"
 local_only:
   - projects/example
   - projects/example-2
+  - projects/lurn
   - work.md
 
 local_navigation:
   - name: "Work"
     link: "/work.html"
+
+# Tools in the repo that are not part of the site
+exclude:
+  - shrink
