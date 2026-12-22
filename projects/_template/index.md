@@ -41,39 +41,12 @@ THE PAGE, LIKE A SHORT PAPER: a teaser, then Overview, Problem, Approach,
   reader has (see the prompts below). Small projects can drop or merge
   sections; always keep Overview and Results, and put the result first.
 
-<<<<<<< ours
 FOUR RULES
-=======
-BEFORE YOU WRITE (the structure is decided before the sentences)
-  1. The message: one sentence on what you did and why it matters, and two
-     or three claims, each backed by a specific result. Everything on the
-     page serves these.
-  2. The teaser: the one picture or clip that shows the whole idea. Someone
-     who sees only that should understand the project.
-  3. The evidence: list every figure and table, each with the question it
-     answers.
-  4. The outline: one sentence per planned paragraph, under each heading.
-     If the outline alone tells the story, the page will too.
-
-FIVE RULES
->>>>>>> theirs
   1. Every claim points to evidence: a number, a figure, or a demo.
   2. Every number says what it's compared against, how it's measured, and
      under what conditions.
   3. Every design choice names the alternative you didn't take, and why.
-<<<<<<< ours
   4. Show a failure; don't just mention one.
-=======
-  4. Explain why, not just what: after each result, a sentence on what
-     causes it.
-  5. Show a failure; don't just mention one. Falling short of a strong
-     baseline is fine when you explain where and why.
-
-AFTER A DRAFT: reread it in passes: structure (does each section do its
-  job?), then clarity (read it aloud), then precision (the same term for the
-  same thing, every number checked). Then have someone read it cold: where
-  they get confused is the most useful feedback you'll get.
->>>>>>> theirs
 
 FORMATTING: **bold** only the key result numbers, *italic* for captions,
   `code` for literal names (files, functions, parameters), $x$ for symbols.
@@ -88,8 +61,7 @@ MATH (like LaTeX)
 
 IMAGE (put the file in this folder)
   ![What it shows](photo.jpg)
-  *Optional caption: an italic line right under the image. Write it to stand
-  on its own: someone skimming only the pictures should get the point.*
+  *Optional caption: an italic line right under the image.*
 
 IMAGE SIZE (default is the full column width; any image scales up or down)
   ![Icon](icon.png){: width="200"}          200 pixels wide, height follows
@@ -137,18 +109,10 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
 
 ## Overview
 
-<<<<<<< ours
 {% comment %} What is it, and did it work? 3-4 sentences: the problem, your
   approach in one sentence, the headline result with a number and what it's
   compared against, and your role if it wasn't solo. Someone who stops
   reading here should know what you did and how well it worked. {% endcomment %}
-=======
-{% comment %} What is it, and did it work? 3-4 sentences built from your
-  message: the problem, your approach in one sentence, the headline result
-  with a number and what it's compared against, and your role if it wasn't
-  solo. Someone who stops reading here should know what you did and how
-  well it worked. {% endcomment %}
->>>>>>> theirs
 
 ## Problem
 
@@ -158,13 +122,7 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
 
 ## Approach
 
-<<<<<<< ours
 {% comment %} How does it work? Start with one overview figure. Then each key
-=======
-{% comment %} How does it work, and why should it work? Start with one overview
-  figure and a short paragraph walking through it. Then the intuition: why
-  this should beat the baseline or the obvious solution. Then each key
->>>>>>> theirs
   design choice, one ### each, named after the choice: what you chose, the
   alternative you didn't, and why (with evidence where you have it). {% endcomment %}
 
@@ -172,15 +130,8 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
 
 {% comment %} How do you know it worked? First the setup (data, hardware, or
   test conditions), the baseline (a prior method, a requirement, or your
-<<<<<<< ours
   previous version), and the metric. Then the results: a figure or small
   table, the key numbers in **bold**, and at least one case where it fails. {% endcomment %}
-=======
-  previous version), the metric, and the questions the results answer
-  (e.g. "Does it beat the baseline? Where? Which choices matter?"). Then one
-  ### per question: a figure or small table, the key numbers in **bold**,
-  and a sentence on why. Include at least one case where it fails. {% endcomment %}
->>>>>>> theirs
 
 ## Conclusion
 
