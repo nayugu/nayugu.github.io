@@ -36,9 +36,17 @@ venue: Northeastern University, CS 5330, Fall 2026
 
 {% comment %} ------------- CHEAT SHEET (delete when done) -------------
 
-PAGE ORDER: demo, then Overview, Results, Design decisions, Appendix.
-  A skimmer should know it worked before reaching any engineering.
-  Every sentence shows a decision, a skill in use, or evidence; cut the rest.
+THE PAGE, LIKE A SHORT PAPER: a teaser, then Overview, Problem, Approach,
+  Results, Conclusion. Each section answers one question a skeptical
+  reader has (see the prompts below). Small projects can drop or merge
+  sections; always keep Overview and Results, and put the result first.
+
+FOUR RULES
+  1. Every claim points to evidence: a number, a figure, or a demo.
+  2. Every number says what it's compared against, how it's measured, and
+     under what conditions.
+  3. Every design choice names the alternative you didn't take, and why.
+  4. Show a failure; don't just mention one.
 
 FORMATTING: **bold** only the key result numbers, *italic* for captions,
   `code` for literal names (files, functions, parameters), $x$ for symbols.
@@ -93,33 +101,43 @@ APPENDIX (optional: a collapsed row at the very end, for deep-dive material
 
 ------------------------------------------------------------ {% endcomment %}
 
-{% comment %} DEMO (no heading): 5-10 s of it working, before any text.
-  Put demo.mp4 in this folder and move this line below the comment:
+{% comment %} TEASER (no heading): one picture or 5-10 s of video that shows it
+  working, before any text. Put the file in this folder and move a line like
+  this below the comment:
   <video src="demo.mp4" autoplay muted loop playsinline></video>
 {% endcomment %}
 
 ## Overview
-{% comment %} The problem, what you built (one line), the headline result.
-  Then one context line: where · when · solo or team (and your part) · tools. {% endcomment %}
 
-[The problem.] [What I built.] [The headline result, with a number.]
+{% comment %} What is it, and did it work? 3-4 sentences: the problem, your
+  approach in one sentence, the headline result with a number and what it's
+  compared against, and your role if it wasn't solo. Someone who stops
+  reading here should know what you did and how well it worked. {% endcomment %}
 
-[Course or employer] · [Term] · [Solo, or team of N: my part] · [Tools]
+## Problem
+
+{% comment %} Why does it matter, and why is it hard? What existing approaches
+  (or the obvious solution) do, the specific gap they leave, and what you
+  set out to do about it. {% endcomment %}
+
+## Approach
+
+{% comment %} How does it work? Start with one overview figure. Then each key
+  design choice, one ### each, named after the choice: what you chose, the
+  alternative you didn't, and why (with evidence where you have it). {% endcomment %}
 
 ## Results
-{% comment %} 2-3 bullets, one **bold number** each, against a baseline or target.
-  Then evidence: a montage of several trials and one failure with its cause. {% endcomment %}
 
-- [Result with a **number**]
+{% comment %} How do you know it worked? First the setup (data, hardware, or
+  test conditions), the baseline (a prior method, a requirement, or your
+  previous version), and the metric. Then the results: a figure or small
+  table, the key numbers in **bold**, and at least one case where it fails. {% endcomment %}
 
-## Design decisions
-{% comment %} One ### per hard problem, named after the problem, not the stage.
-  Each: why it was hard, what you chose, why over the obvious alternative.
-  Include one debugging story (symptom, cause, fix, what it changed).
-  Plots that need explaining go here, next to the choice they support. {% endcomment %}
+## Conclusion
 
-### [Hard problem 1]
-
-### Limits and next steps
+{% comment %} What does it show, and where does it stop? What the work shows,
+  in a sentence or two, without repeating the Overview. Then where it stops
+  working and why (show a failure if you can), and what it would take to go
+  further. A short paragraph that closes the page. {% endcomment %}
 
 {% comment %} Optional: deep-dive material in an appendix (see the cheat sheet). {% endcomment %}

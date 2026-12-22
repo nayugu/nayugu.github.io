@@ -28,7 +28,7 @@ Dollar amounts like $5 or $10 stay plain text.
 ![A smaller image](sample-a.jpg){: width="200"}
 *Any size you want: `{: width="200"}` right after the image.*
 
-## Method
+## Approach
 
 Display math goes on its own lines between double dollar signs:
 
@@ -56,7 +56,7 @@ def lqr_cost(x, u, Q, R):
     # more comments; testing a lonnnnnnnnnnnnngggggggggggggggggggg commmmmmmmmmmmmmmemeeeeeeeeennnnnnnnnnnnnttttttttttttttttt
 ```
 
-## What I learned
+## Conclusion
 
 > Block quotes work for a key takeaway.
 
