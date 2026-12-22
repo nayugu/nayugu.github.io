@@ -113,8 +113,10 @@
   .page .project-header h1 { font-size: 2.25rem !important; }
   .page .project-header .project-summary { max-width: 34em; margin: 0 auto !important; }
   /* Authors and venue: two quiet lines, as under a paper's title */
+  /* A clear pause after the title and summary, as on a paper's title page,
+     before the who/where/when details and links, which stay close together */
   .page .project-header .project-authors {
-    margin: 1.1rem 0 0 !important;
+    margin: 1.75rem 0 0 !important;
     font-size: 1rem;
     line-height: 1.5;
   }
@@ -126,44 +128,12 @@
   }
   /* Solo projects have no authors line: the venue keeps the same distance
      from the summary that the authors line would have had */
-  .page .project-header .project-summary + .project-venue { margin-top: 0.9rem !important; }
-  /* Links: a light line of text with small icons, not buttons */
+  .page .project-header .project-summary + .project-venue { margin-top: 1.75rem !important; }
+  /* Links: the shared light text line (.link-line in style.html), centered */
   .project-links {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 0.4rem 1.6rem;
     margin: 1.1rem 0 0 !important;
   }
-  .page p.project-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--body-color) !important;
-    text-decoration: none !important;
-  }
-  .page p.project-links .link-icon {
-    width: 15px;
-    height: 15px;
-    flex: none;
-    color: var(--back-link);
-    transition: color 0.2s;
-  }
-  .page p.project-links a span {
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition: text-decoration-color 0.2s;
-  }
-  .page p.project-links a:focus-visible { outline: 2px solid var(--back-link); outline-offset: 3px; border-radius: 2px; }
-  @media (hover: hover) {
-    .page p.project-links a:hover span { text-decoration-color: currentColor; }
-    .page p.project-links a:hover .link-icon { color: var(--body-color); }
-  }
-  /* (The buttons' look is shared with the About page: .link-pills in style.html.) */
 
   /* ---------- Pictures and videos ---------- */
   /* Never wider than the text, always centered. Height decides how big a

@@ -620,26 +620,47 @@
     text-align: center;
     color: #d2d2d7;
   }
-  /* Link buttons with icons: project title buttons and the About page.
-     Markup: <p class="link-pills"><a href="…">{% raw %}{% include link-icon.html link=l %}{% endraw %}<span>Label</span></a>…</p> */
-  .page .link-pills a {
+  /* Links as a light line of text with small icons (project pages and the
+     About page). Markup:
+     <p class="link-line"><a href="…">{% raw %}{% include link-icon.html link=l %}{% endraw %}<span>Label</span></a>…</p> */
+  .link-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+  }
+  .page p.link-line a {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.45rem 1.1rem;
-    border-radius: 999px;
-    background: rgba(128, 128, 128, 0.12);
-    color: var(--body-color) !important;
+    gap: 0.4rem;
     font-size: 0.95rem;
     font-weight: 500;
+    color: var(--body-color) !important;
     text-decoration: none !important;
-    transition: background-color 0.2s;
   }
-  .page .link-pills .link-icon { width: 16px; height: 16px; flex: none; }
-  .page .link-pills a:focus-visible { outline: 2px solid var(--back-link); outline-offset: 2px; }
+  .page p.link-line .link-icon {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--back-link);
+    transition: color 0.2s;
+  }
+  .page p.link-line a span {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+  }
+  .page p.link-line a:focus-visible { outline: 2px solid var(--back-link); outline-offset: 3px; border-radius: 2px; }
   @media (hover: hover) {
-    .page .link-pills a:hover { background: rgba(128, 128, 128, 0.22); }
+    .page p.link-line a:hover span { text-decoration-color: currentColor; }
+    .page p.link-line a:hover .link-icon { color: var(--body-color); }
   }
+
+  /* The tagline under your name (the description in _config.yml) shows only
+     when show_tagline: true there. The description still feeds search
+     results and link previews either way. */
+  {% unless site.show_tagline %}.nav-header > p { display: none !important; }{% endunless %}
 
   /* Close button, top right: the click-anywhere close isn't obvious on its own */
   .lightbox-close {
