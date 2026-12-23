@@ -604,12 +604,12 @@
   }
   .appendix-body { padding: 0.25rem 0 1rem; }
   /* Phones stack Coursework rows (name above semester), but the appendix
-     row stays one line: "Appendix" on the left, its hint and arrow on the
-     right, a long hint wrapping rather than pushing the arrow underneath. */
+     row stays one line: "Appendix" on the left, the arrow on the right. Its
+     hint (the text beside the arrow) is left out on phones, to keep the
+     row clean; computers still show it. */
   @media (max-width: 600px) {
     .appendix > .course-row { flex-direction: row; align-items: center; }
-    .appendix .course-when { white-space: normal; text-align: right; flex-shrink: 1; min-width: 0; }
-    .appendix .course-when svg { flex-shrink: 0; }
+    .appendix .course-when { font-size: 0; gap: 0; }   /* hides the hint text, keeps the arrow */
   }
   .appendix-body > :first-child { margin-top: 0.5rem; }
   .appendix-body > :last-child { margin-bottom: 0; }
