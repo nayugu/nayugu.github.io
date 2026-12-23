@@ -26,3 +26,18 @@ italic line under an image is its caption. The cheat sheet is in
 
 Running locally (`bundle exec jekyll serve`) the Coursework page also shows
 planned courses under a "Local preview" banner; the live site never does.
+
+## Sharing changes
+
+This site and Matthew's run on the same machinery: the layouts, styles,
+plugins, the page template and the example pages (listed in `shared.txt`).
+Improve it on either site, and the other brings the change in with:
+
+    ./share                 # what differs on the other site (changes nothing)
+    ./share from matthew    # bring in Matthew's versions of the shared files
+
+Only the files in `shared.txt` are touched; your content and settings stay
+yours, and the examples get your name. Nothing is committed: look over the
+changes (`git diff`), restart the server, and commit them yourself. It's
+easiest to keep shared improvements in their own commits, so they're clear
+to the other person.
