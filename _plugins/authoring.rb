@@ -9,6 +9,8 @@
 #
 #   Images   An image on its own line becomes a figure. An *italic line*
 #            directly under it (or under a <video>) becomes its caption.
+#   Tables   An *italic line* after a table (with a blank line between)
+#            becomes the table's caption.
 #
 # You shouldn't need to edit this file.
 
@@ -134,6 +136,8 @@ module PageAuthoring
     IMAGE_PARA = %r{<p>\s*(#{IMG})\s*(?:(?:<br\s*/?>)?\s*#{CAPTION}\s*)?</p>}m
     # Directly under the video (one line break); after a blank line it's a normal paragraph.
     VIDEO_CAPTION = %r{^(<video\b[^>]*>(?:(?!</video>).)*</video>)[ \t]*\n<p>\s*#{CAPTION}\s*</p>}m
+    # A table, then a paragraph that is only an italic line.
+    TABLE_CAPTION = %r{(<table\b(?:(?!</table>).)*</table>)\s*<p>\s*#{CAPTION}\s*</p>}m
 
     module_function
 
@@ -142,7 +146,10 @@ module PageAuthoring
     def apply(html)
       html = html.gsub(/<img\b[^>]*>/) { |img| sized(img) }
       html = html.gsub(IMAGE_PARA) { figure(lazy(Regexp.last_match(1)), Regexp.last_match(2)) }
-      html.gsub(VIDEO_CAPTION) { figure(Regexp.last_match(1), Regexp.last_match(2)) }
+      html = html.gsub(VIDEO_CAPTION) { figure(Regexp.last_match(1), Regexp.last_match(2)) }
+      html.gsub(TABLE_CAPTION) do
+        "<figure class=\"table\">#{Regexp.last_match(1)}<figcaption>#{Regexp.last_match(2).strip}</figcaption></figure>"
+      end
     end
 
     def figure(media, caption)

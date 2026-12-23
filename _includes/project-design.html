@@ -159,16 +159,20 @@
   /* A figure hugs its picture and sits centered, so its caption wraps at the
      picture's width instead of running past it. (Pictures you size yourself,
      media rows, and YouTube embeds keep the full column.) */
-  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed) {
+  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table) {
     width: fit-content;
     max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
-  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed) > figcaption {
+  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table) > figcaption {
     width: 0;
     min-width: 100%;   /* follows the picture's width; never widens the figure */
   }
+
+  /* ---------- Tables (with a caption: figure.table) ---------- */
+  .page figure.table { overflow-x: auto; }   /* a wide table scrolls on phones */
+  .page figure.table table { margin-bottom: 0.25rem; }
 
   /* ---------- Reading text: room between paragraphs, even edges ---------- */
   .page > p {

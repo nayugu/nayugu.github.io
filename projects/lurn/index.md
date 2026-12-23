@@ -1,185 +1,107 @@
 ---
-# ================================================================
-#  NEW PROJECT PAGE
-# ================================================================
-#  1. Copy this whole folder and rename the copy, e.g. projects/drone-landing/
-#     (folders starting with _ like this one are never published).
-#  2. Add a card in _data/work.yml:
-#        - title: "Drone Landing"
-#          summary: "One line about it."
-#          link: /projects/drone-landing/
-#          image: hero.jpg          # optional, a file in this folder
-#     The page's heading and summary come from that card.
-#  3. Write below. Keep images and videos in this same folder.
-#  4. Preview: run these in Terminal, then open http://localhost:4000
-#     (the page reloads as you save; Ctrl+C stops the server).
-#        cd path/to/nayugu.github.io      # your local copy of this repo
-#        export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
-#        bundle exec jekyll serve --livereload
-#
-#  The example page (localhost:4000/projects/example/) shows all of it rendered.
-# ================================================================
 layout: project
-title: Drone Landing        # the browser-tab title
-# Under the title, like a paper's venue: where and when (course, lab, or event)
+title: "LURN: Lightweight Uncertainty-Aware Refinement of Semi-Global Matching"
 venue: Northeastern University, CS 5330, Fall 2026
-# Only for a project with collaborators (you first, as first author):
-# authors: Nathan Gu, Jane Doe
-# links:                    # optional links under the title
-#   - label: Report
-#     url: report.pdf        # a file in this folder, or any URL
-#   - label: Code
-#     url: https://github.com/...
-#   Each link gets an icon from its URL (GitHub, PDF, YouTube...). To pick
-#   one yourself, add  icon: github | paper | video | slides | data | link | none
+links:
+  - label: Report
+    url: lurn_report.pdf
 ---
 
-{% comment %} ------------- CHEAT SHEET (delete when done) -------------
-
-THE PAGE, READER FIRST: a teaser, then Overview, Results, Approach,
-  Conclusion. Most readers (recruiters, busy professors) decide within a
-  minute whether you can do the work, and few care about the details, so
-  the proof comes first and the how comes after, for those who want it.
-  Small projects can merge sections; always keep Overview and Results.
-  Need background before the results make sense (a niche problem)? Add a
-  short ## Background after Overview. Most projects don't.
-
-BEFORE YOU WRITE (the structure is decided before the sentences)
-  1. The message: one sentence on what you did and why it's impressive, and
-     two or three claims, each backed by a specific result. Think like the
-     reader: what would make them say "this person can do the work"?
-     Everything on the page serves these.
-  2. The teaser: the one picture or clip that shows the whole idea. Someone
-     who sees only that should understand the project.
-  3. The evidence: list every figure and table, each with the question it
-     answers.
-  4. The outline: one sentence per planned paragraph, under each heading.
-     If the outline alone tells the story, the page will too.
-
-FIVE RULES
-  1. Every claim points to evidence: a number, a figure, or a demo.
-  2. Every number says what it's compared against, how it's measured, and
-     under what conditions.
-  3. Every design choice names the alternative you didn't take, and why.
-  4. Explain why, not just what: after each result, a sentence on what
-     causes it.
-  5. Show a failure; don't just mention one. Falling short of a strong
-     baseline is fine when you explain where and why.
-
-AFTER A DRAFT: reread it in passes: structure (does each section do its
-  job?), then clarity (read it aloud), then precision (the same term for the
-  same thing, every number checked). Then have someone read it cold: where
-  they get confused is the most useful feedback you'll get.
-
-FORMATTING: **bold** only the key result numbers, *italic* for captions,
-  `code` for literal names (files, functions, parameters), $x$ for symbols.
-
-MATH (like LaTeX)
-  Inline:   $e^{i\pi} + 1 = 0$
-  Display:  put $$ on its own line, the equation, then $$ again:
-              $$
-              \dot{x} = Ax + Bu
-              $$
-  A real dollar sign: \$   ("$5 or $10" is fine as is)
-
-IMAGE (put the file in this folder)
-  ![What it shows](photo.jpg)
-  *Optional caption: an italic line right under the image. Write it to stand
-  on its own: someone skimming only the pictures should get the point.*
-
-PDF FIGURES (straight from a paper): write them like any image
-  ![A plot](plot.pdf)
-  ![A plot](plot.pdf#page=2)        another page of the PDF
-  They become pictures when the site is built. Needs pdftoppm on your Mac
-  once:  brew install poppler
-
-IMAGE SIZE (default is the full column width; any image scales up or down)
-  ![Icon](icon.png){: width="200"}          200 pixels wide, height follows
-  ![Icon](icon.png){: width="50%"}          half the column
-  ![Icon](icon.png){: height="120"}         120 pixels tall, width follows
-  ![Icon](icon.png){: width="300" height="80"}   exact box (can stretch it)
-  ![Icon](icon.png){: width="200" .pixel}   tiny pixel art: stays crisp, not blurry
-
-MEDIA IS SHRUNK FOR YOU: when you commit, photos and videos are made
-  web-sized (photos at most 2400 px, video 720p MP4), location and camera
-  data are removed, and iPhone HEIC/MOV files become JPG/MP4, with links in
-  this file updated. To do it by hand first:  ./shrink projects/<this-folder>
-  (add -n to preview). PDFs are left alone: they become pictures when the
-  site is built (see PDF FIGURES). Files over 50 MB stop the commit.
-
-VIDEO (an .mp4 file in this folder)
-  <video src="demo.mp4" controls></video>
-  *Optional caption.*
-  Videos play by themselves, muted and looping, while they're on screen, and
-  pause when scrolled away (controls let the reader unmute). For a video
-  that should wait for a click, like one with narration:
-  <video class="manual" src="talk.mp4" controls></video>
-
-SIDE BY SIDE (images or short clips)
-  {% include row.html images="a.jpg, b.jpg" caption="Optional caption." %}
-
-YOUTUBE (for longer videos; unlisted works)
-  {% include youtube.html link="https://youtu.be/..." caption="Optional caption." %}
-
-LINKS (buttons under the title: code, report, video): set links: in the
-  front matter at the top of this file. Link to the GitHub repo for code
-  rather than pasting it here.
-
-APPENDIX (optional: a collapsed row at the very end, for deep-dive material
-  like the full model, extra plots, or derivations; the words after
-  "appendix" are a gray hint of what's inside). Normal Markdown goes inside:
-  {% appendix Full model · Extra results %}
-  ![Full model](model-full.png)
-  *Click the image to see it full size.*
-  {% endappendix %}
-
------------------------------------------------------------- {% endcomment %}
-
-{% comment %} TEASER (no heading): one picture or 5-10 s of video that shows it
-  working, before any text. Put the file in this folder and move a line like
-  this below the comment:
-  <video src="demo.mp4" autoplay muted loop playsinline></video>
-{% endcomment %}
+![SGM's errors and LURN's corrections on a KITTI scene](figures/teaser.png)
+*Error before and after LURN on a KITTI driving scene. Warmer = larger error.*
 
 ## Overview
 
-{% comment %} What is it, and why should anyone care? 3-5 sentences: the
-  problem in plain words (what it is, why it's hard, where existing
-  solutions fall short), what you built in one sentence, the headline result
-  with a number and what it's compared against, and your role and any
-  recognition. No jargon: a recruiter should follow every word. Someone who
-  stops reading here should know what you did and how well it worked. {% endcomment %}
+The goal is to estimate depth from two images (a problem known as stereo) for cars and robots. Deep stereo methods are highly accurate but heavy. Classical methods are often used instead because they are very fast. However, they make predictable mistakes, and they don't tell you where, so a wrong depth reading looks exactly like a right one.
 
+This project builds on the fact that classical methods are mostly correct: instead of solving stereo from scratch, as deep stereo methods do, it *refines* the output of a classical method.
 
+LURN is a small network that refines a landmark classical method, SGM. Its corrected depth predictions have **46%** fewer large errors than SGM's. At the same time, it tells you which pixels are likely wrong: removing the 20% most uncertain pixels removes **92%** of its errors. LURN remains fast, adding only **6%** to SGM's runtime on a GPU.
+
+I completed this project solo, as a sophomore, in a graduate computer vision
+course that expected teams of two. It was selected as one of the four most
+innovative projects out of 48.
 
 ## Results
 
-{% comment %} Did it work, and how well? Mostly pictures. First one plain line
-  of setup: the data or test conditions, the baseline (a prior method, a
-  requirement, or your previous version), and what the numbers measure.
-  Then one ### per question the reader would ask (e.g. "Does it fix the
-  problem? What does it cost?"): a figure or small table, the key numbers in
-  **bold**, and a sentence on why. Show the problem and the fix side by
-  side, before and after, rather than in separate places. End with one case
-  where it fails. {% endcomment %}
+All results are on KITTI 2015, a driving dataset whose true depth comes from
+LiDAR, comparing LURN with SGM both before and after its standard cleanup.
 
+### Does it fix SGM's mistakes?
 
+![Error comparison on two KITTI scenes](figures/errors_grid.pdf)
+*Figure 1. Two KITTI scenes. Middle rows: error of raw SGM, post-processed SGM, and LURN (warmer is larger). Bottom: pixels LURN fixed (blue) and broke (red).*
+
+LURN's predictions have visibly fewer errors than SGM's, and the bottom row
+shows it fixes far more pixels (blue) than it breaks (red).
+
+| Method | D1 (%) | bad-3 (%) | EPE (px) |
+|:---|---:|---:|---:|
+| Raw SGM | 14.64 | 14.88 | 3.68 |
+| Post-processed SGM | 13.15 | 13.37 | 3.34 |
+| LURN (ours) | **7.08** | **7.36** | **1.46** |
+
+*Table 1: Errors on the KITTI 2015 validation split (43 scenes). D1 and bad-3: share of pixels that are badly wrong. EPE: average error in pixels. Lower is better.*
+
+LURN roughly halves the error of both raw and post-processed SGM, on every
+measure.
+
+### Does it know where it's wrong?
+
+![True error vs predicted uncertainty](figures/error_vs_uncertainty.pdf)
+*Figure 2. LURN's actual error (middle) and predicted uncertainty (bottom); warmer is larger. Where they match, LURN knows where it's wrong.*
+
+The middle row shows where LURN was actually wrong; the bottom row shows
+where it expected to be wrong. The two match closely.
+
+To measure this, each method ranks pixels from least to most trustworthy, and
+AUSE measures how far that ranking is from a perfect one.
+
+| Ranking | AUSE EPE (px) | AUSE D1 (%) |
+|:---|---:|---:|
+| Predicted $b$ (ours) | **0.219** | **0.40** |
+| Left-right check | 0.523 | 2.65 |
+| Random | 1.131 | 6.66 |
+
+*Table 2: AUSE, how far each way of ranking pixels is from a perfect ranking. Lower is better.*
+
+LURN's uncertainty $b$ comes far closer than SGM's left-right check: 0.22
+versus 0.52 pixels in average error, and 0.40 versus 2.65 points in badly
+wrong pixels.
 
 ## Approach
 
-{% comment %} How does it work, and why should it work? For readers who want
-  the how. Start with one overview figure and a short paragraph walking
-  through it, explaining background terms where they first come up. Then
-  the intuition: why this should beat the baseline or the obvious solution.
-  Then each key design choice, one ### each, named after the choice: what
-  you chose, the alternative you didn't, and why (with evidence where you
-  have it). {% endcomment %}
+![LURN model architecture](figures/pipeline.pdf)
+*Figure 3. LURN takes SGM's depth map, its mask of rejected pixels, and the left image, and outputs a correction and an uncertainty for every pixel.*
+
+I designed LURN around three goals:
+
+1. **Accurate, dense depth maps.** SGM is already right for about 85% of pixels, so rather than predicting depth from scratch, LURN only corrects what SGM gets wrong. The locality of those errors makes a CNN a natural choice.
+2. **Low computational cost.** This mainly comes from the premise: SGM has already done the expensive part, matching, so LURN skips it entirely. This allows LURN to stay small, at about 105,000 parameters.
+3. **Uncertainty awareness.** LURN is trained with a Laplace NLL loss, which makes the uncertainty directly interpretable. It is also produced in a single pass, by a convolutional head.
+
+There is more to it than fits here, all detailed in the [report](lurn_report.pdf). I highly recommend reading it if you want more information!
 
 ## Conclusion
 
-{% comment %} What does it show, and where does it stop? What the work shows,
-  in a sentence or two, without repeating the Overview. Then where it stops
-  working and why (show a failure if you can), and what it would take to go
-  further. A short paragraph that closes the page. {% endcomment %}
+LURN has three main limitations:
 
-{% comment %} Optional: deep-dive material in an appendix (see the cheat sheet). {% endcomment %}
+1. **It is slower than SGM on a CPU.** Its speed depends on running the network on a GPU.
+
+2. **It struggles with fine detail.** LURN reliably finds the regions where errors are likely, but it has trouble isolating which individual parts need fixing. In the example below, it correctly predicted that the side of the car contained many errors, but its correction to the side mirror broke a prediction SGM had gotten right.
+
+   {% include row.html images="figures/car-raw-sgm.png, figures/car-lurn.png" caption="Error on a car's side, before (raw SGM, left) and after (LURN, right). Warmer = larger error. The mirror, correct before, is wrong after." %}
+
+3. **Deep stereo methods are far more accurate.** RAFT-Stereo, for example, reaches 1.96% D1 on KITTI's test set, at a much higher computational cost.
+
+Giving LURN the right image too could improve fine detail, since it could then check its corrections against both views. And the core idea, refining a fast but imperfect estimate and predicting where to trust it, isn't specific to stereo. Applying it to other per-pixel tasks, like optical flow or depth completion, is a natural next step.
+
+{% appendix Figures not included in the report %}
+
+![Per-scene errors, LURN vs. raw SGM](figures/per_scene_d1.pdf)
+*Per-scene errors on the 43 validation scenes, LURN vs. raw SGM. Points below the diagonal are scenes LURN improves; LURN outperforms SGM on all three metrics for every scene.*
+
+![Accuracy and runtime vs. network width](figures/width_tradeoff.pdf)
+*Network width trade-off. (a) D1 vs. compute for 16, 32, and 64 channels. (b) Runtime of SGM plus refinement on GPU and CPU; 32 channels is the default.*
+
+{% endappendix %}

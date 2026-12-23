@@ -18,6 +18,8 @@ copyright: "© 2026 Nathan Gu. All rights reserved."
 navigation:
   - name: "About"
     link: "/index.html"
+  - name: "Work"
+    link: "/work.html"
 
 camino:
   doc_img_url: "/images/cwp/"
@@ -55,12 +57,11 @@ url: "https://nayugu.github.io"
 local_only:
   - projects/example
   - projects/example-2
-  - projects/lurn
   - work.md
 
 local_navigation:
-  - name: "Work"
-    link: "/work.html"
+  # - name: "Work"
+  #   link: "/work.html"
 
 # Tools in the repo that are not part of the site
 exclude:

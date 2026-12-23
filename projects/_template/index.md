@@ -107,6 +107,15 @@ MEDIA IS SHRUNK FOR YOU: when you commit, photos and videos are made
   (add -n to preview). PDFs are left alone: they become pictures when the
   site is built (see PDF FIGURES). Files over 50 MB stop the commit.
 
+TABLE (columns split by |; colons in the second row align them: :--- left,
+  ---: right, for numbers). An italic line after a blank line is its caption.
+  | Method      | Error (%) |
+  |:------------|----------:|
+  | Baseline    | 13.15     |
+  | Mine        | **7.08**  |
+
+  *What the table shows. Lower is better.*
+
 VIDEO (an .mp4 file in this folder)
   <video src="demo.mp4" controls></video>
   *Optional caption.*
