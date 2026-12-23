@@ -278,11 +278,14 @@
   /* Narrower windows: the picture above the text (side by side, the text
      would wrap and run past the picture's bottom edge). */
   @media (max-width: 1235px) {
+    /* Stacked, each entry is taller, so more room between entries keeps one
+       entry's links from running into the next entry's picture. */
+    .pubs { gap: 3.5rem; }
     .pub { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; align-items: start; }
     .pub-thumb { max-width: 520px; }
   }
   @media (max-width: 600px) {
-    .pubs { gap: 2.25rem; }
+    .pubs { gap: 3.25rem; }
     .pub-thumb { max-width: none; }
   }
 
