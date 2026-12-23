@@ -216,7 +216,7 @@
   .page .pub-body p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
   /* The record: gray, one block; your name in the text color */
   .page .pub-authors, .page .pub-venue { color: var(--back-link); }
-  .page .pub-authors strong { color: var(--body-color); font-weight: 500; }
+  .page .pub-authors strong { color: var(--body-color); font-weight: 600; }   /* your name, easy to find */
   .page .pub-venue strong { color: var(--body-color); font-weight: 500; }
   /* After a pause: what you did, then where to read more */
   .page .pub-role { margin-top: 0.55rem !important; color: var(--body-color); }
@@ -225,16 +225,55 @@
   .page p.link-line.pub-links .link-icon { width: 14px; height: 14px; }
   /* With a mouse, the links rest dimmed and come up when you point at the
      entry, so a list of papers reads as titles and pictures first. They're
-     always there (and full strength on touch screens), just quieter. */
+     always there (and full strength on touch screens), just quieter.
+     Pointing at an entry only ever adds emphasis (nothing fades), top and
+     bottom together, so it comes into focus instead of seeming to slide:
+     your name gains a soft highlight, your role firms up, the links come
+     up, and the picture eases forward. Timing: a gentle 0.35 s response,
+     and a slower 0.5 s release, so moving down the list leaves a soft
+     trail rather than a flicker. */
   @media (hover: hover) {
-    .page p.link-line.pub-links { opacity: 0.55; transition: opacity 0.25s ease; }
-    .pub:hover p.link-line.pub-links, .pub:focus-within p.link-line.pub-links { opacity: 1; }
+    .page p.link-line.pub-links { opacity: 0.55; transition: opacity 0.5s ease; }
+    .pub:hover p.link-line.pub-links, .pub:focus-within p.link-line.pub-links { opacity: 1; transition: opacity 0.35s ease-out; }
     .page p.link-line.pub-links a:hover { color: var(--body-color) !important; }
-    .pub-thumb img, .pub-thumb video { transition: transform 0.4s ease; }
-    .pub:hover .pub-thumb img, .pub:hover .pub-thumb video { transform: scale(1.025); }
+
+    .page .pub-role { color: color-mix(in srgb, var(--body-color) 72%, transparent); transition: color 0.5s ease; }
+    .pub:hover .pub-role, .pub:focus-within .pub-role { color: var(--body-color); transition: color 0.35s ease-out; }
+
+    /* Your name's highlight: mostly a fade, with a hint of direction. A
+       faint tint fades in behind your name while its soft leading edge
+       drifts from left to right, so the left side settles first, like
+       light passing over it, rather than a block being drawn. Moving away,
+       it simply fades. It's behind the name and adds no width, so nothing
+       shifts. (A tint, not an underline, which would read as a link.) */
+    .page .pub-authors strong { position: relative; z-index: 0; }
+    .page .pub-authors strong::before {
+      content: "";
+      position: absolute;
+      inset: -1px -4px;
+      z-index: -1;
+      border-radius: 4px;
+      --tint: color-mix(in srgb, var(--body-color) 8%, transparent);
+      background-image: linear-gradient(90deg, var(--tint) 0%, var(--tint) 45%, transparent 70%);
+      background-size: 260% 100%;
+      background-repeat: no-repeat;
+      background-position: 100% 0;
+      opacity: 0;
+      transition: opacity 0.5s ease, background-position 0s linear 0.5s;   /* fade out, then reset */
+    }
+    .pub:hover .pub-authors strong::before,
+    .pub:focus-within .pub-authors strong::before {
+      background-position: 0 0;
+      opacity: 1;
+      transition: opacity 0.45s ease-out, background-position 0.8s cubic-bezier(0.3, 0, 0.2, 1);
+    }
+
+    .pub-thumb img, .pub-thumb video { transition: transform 0.6s ease; }
+    .pub:hover .pub-thumb img, .pub:hover .pub-thumb video { transform: scale(1.025); transition: transform 0.45s ease-out; }
   }
   @media (prefers-reduced-motion: reduce) {
     .pub:hover .pub-thumb img, .pub:hover .pub-thumb video { transform: none; }
+    .page .pub-authors strong::before { background-position: 0 0 !important; }   /* the highlight just fades in */
   }
   /* Narrower windows: the picture above the text (side by side, the text
      would wrap and run past the picture's bottom edge). */

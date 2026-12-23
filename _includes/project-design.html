@@ -98,12 +98,11 @@
   @media (max-width: 600px) {
     .local-badge { display: none !important; }
     nav.nav-header { justify-content: flex-start !important; }
-    /* Phones: the bar's links or the grid icon, never both. While the bar
-       shows, the icon steps aside (the bar's Work link does the same job);
-       once the bar hides, the icon is the way back. */
-    .main a.back-float { transition: opacity 0.2s ease; }
-    html.top-shown .main a.back-float { opacity: 0; pointer-events: none; }
-    .main a.back-float span { display: none; }
+    /* Phones: no floating icon. On a phone you read near the top of the
+       screen, so nothing sits there while you scroll down. Like Safari and
+       most reading apps, scrolling up a little brings the bar back (with
+       its Work link), and the end of the page has All work. */
+    .main a.back-float { display: none !important; }
   }
 
   /* ---------- Page layout ---------- */
@@ -450,7 +449,9 @@
     padding: 3px 9px; border: 0; border-radius: 6px;
     font: inherit; font-size: 0.75rem; font-weight: 500;
     color: var(--back-link);
-    background: color-mix(in srgb, var(--back-link) 14%, transparent);
+    /* a tint over the code block's own color (set by the script), so code
+       scrolling underneath never shows through the button */
+    background-image: linear-gradient(color-mix(in srgb, var(--back-link) 16%, transparent), color-mix(in srgb, var(--back-link) 16%, transparent));
     cursor: pointer;
     opacity: 0; transition: opacity 0.2s ease, color 0.2s ease;
   }
@@ -665,6 +666,8 @@
       if (!code) { return; }
       var btn = document.createElement("button");
       btn.type = "button"; btn.className = "code-copy"; btn.textContent = "Copy";
+      var shade = box.querySelector(".highlight") || box;
+      btn.style.backgroundColor = getComputedStyle(shade).backgroundColor;
       btn.addEventListener("click", function () {
         var text = code.innerText.replace(/\n$/, "");
         function done() {
