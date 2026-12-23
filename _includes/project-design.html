@@ -338,8 +338,27 @@
   /* With a single project there's no row above: all work sits on its own */
   .project-end:not(:has(.pager-link)) { border-top: 0; padding-top: 0; }
   .project-end:not(:has(.pager-link)) a.all-work { margin-top: 0; }
+  .project-end:not(:has(.pager-link)) { row-gap: 0; }   /* no empty row above it either */
   /* After the appendix row, its line is enough: no second divider */
   .appendix + .project-end { border-top: 0; margin-top: 2.5rem; padding-top: 0; }
+  /* The end of the page is the biggest break on it: as much room as a new
+     section, and no divider line. (A heading's text sits a little below its
+     box, so these lines get slightly more margin than a heading to look the
+     same: the visible gap matches the one above Results or Approach.) */
+  .page .project-end { margin-top: 5.125rem !important; padding-top: 0 !important; border-top: 0 !important; }
+  @media (max-width: 600px) {
+    .page .project-end { margin-top: 3.4rem !important; }
+  }
+  /* The appendix is extra material, not part of the Conclusion: a
+     section's worth of space above it too. */
+  .page > .appendix { margin-top: 5.3rem; }
+  @media (max-width: 600px) {
+    .page > .appendix { margin-top: 3.4rem; }
+  }
+  /* The way onward is already there, faintly, and brightens when you reach
+     it (once per visit): a hint, rather than something appearing. */
+  .project-end.fade-pending { opacity: 0.35; }
+  .project-end.fade-in { opacity: 1; transition: opacity 0.6s ease-out; }
 
   /* ---------- Contents list: right margin, after the title ---------- */
   .toc { display: none !important; }
@@ -585,6 +604,37 @@
     }, true);
     show(0);
   }); });
+
+  // The end of the page (previous / next / all work) fades in the first
+  // time the reader gets there on each visit: when it's fully on screen in
+  // the upper part of the window, or the page has reached its end. After
+  // that it stays until the next visit (including coming back with Back).
+  whenReady(function () {
+    var end = document.querySelector(".project-end");
+    if (!end) { return; }
+    function check() {
+      var r = end.getBoundingClientRect(), h = window.innerHeight;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if ((r.top < h * 0.7 && r.bottom <= h) || (atBottom && r.top < h)) {
+        end.classList.add("fade-in");
+        end.classList.remove("fade-pending");
+        window.removeEventListener("scroll", check);
+        window.removeEventListener("resize", check);
+      }
+    }
+    function arm() {
+      end.classList.remove("fade-in", "fade-pending");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+      if (end.getBoundingClientRect().top < window.innerHeight) { return; }   // already on screen
+      end.classList.add("fade-pending");
+      window.addEventListener("scroll", check, { passive: true });
+      window.addEventListener("resize", check);
+    }
+    arm();
+    // Coming back with Back/Forward can restore the page as it was; treat
+    // that as a new visit too.
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { arm(); } });
+  });
 
   // Left and right arrow keys go to the previous and next project, unless
   // the reader is typing, using a video's controls, or looking at an
