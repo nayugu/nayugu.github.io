@@ -205,13 +205,13 @@
   /* A figure hugs its picture and sits centered, so its caption wraps at the
      picture's width instead of running past it. (Pictures you size yourself,
      media rows, and YouTube embeds keep the full column.) */
-  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table) {
+  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table):not(.media-slides) {
     width: fit-content;
     max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
-  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table) > figcaption {
+  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table):not(.media-slides) > figcaption {
     width: 0;
     min-width: 100%;   /* follows the picture's width; never widens the figure */
   }
@@ -370,6 +370,55 @@
   @media (prefers-reduced-motion: reduce) {
     nav.nav-header, .theme-switch-wrap .theme-switch, .local-badge, .toc-inner { transition: none; }
   }
+
+  /* ---------- Slides: one picture at a time ({: .slides}, PDF #pages) ---------- */
+  .page figure.media-slides { outline: none; }
+  .media-slides .slides-stage {
+    display: grid;            /* every slide in one cell: the tallest sets the height */
+    touch-action: pan-y;      /* a sideways swipe changes the slide; scrolling still works */
+  }
+  .media-slides .slides-stage > * {
+    grid-area: 1 / 1;
+    justify-self: center;
+    align-self: center;
+    max-width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .media-slides .slides-stage > .is-current {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0s;
+  }
+  .media-slides .slides-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 0.6rem;
+    color: var(--back-link);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .media-slides .slides-bar button {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+    background: none; color: inherit; cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .media-slides .slides-bar button:disabled { opacity: 0.3; cursor: default; }
+  .media-slides .slides-bar button:not(:disabled):focus-visible { outline: 2px solid var(--back-link); }
+  @media (hover: hover) {
+    .media-slides .slides-bar button:not(:disabled):hover {
+      color: var(--back-link-hover);
+      background: color-mix(in srgb, var(--back-link) 12%, transparent);
+    }
+  }
+  .page figure.media-slides:focus-visible .slides-stage { outline: 2px solid var(--back-link); outline-offset: 4px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .media-slides .slides-stage > * { transition: none; }
+  }
 </style>
 <noscript><style>
   nav.nav-header, .theme-switch-wrap .theme-switch, .local-badge, .toc-inner {
@@ -473,6 +522,70 @@
     });
   });
 
+  // These run once the page's content exists (this script is in the head).
+  function whenReady(fn) {
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", fn); } else { fn(); }
+  }
+
+  // Side by side: each picture's share of the width follows its shape, so
+  // they all come out the same height.
+  whenReady(function () { document.querySelectorAll(".media-row-items").forEach(function (row) {
+    Array.prototype.forEach.call(row.children, function (el) {
+      function fit() {
+        var w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
+        if (w && h) { el.style.flexGrow = (w / h).toFixed(4); }
+      }
+      if (el.tagName === "IMG") {
+        if (el.complete) { fit(); } else { el.addEventListener("load", fit); }
+      } else if (el.tagName === "VIDEO") {
+        if (el.readyState >= 1) { fit(); } else { el.addEventListener("loadedmetadata", fit); }
+      }
+    });
+  }); });
+
+  // Slides: one picture at a time, with the arrows, the arrow keys (when the
+  // slides are selected), or a sideways swipe.
+  whenReady(function () { document.querySelectorAll(".media-slides").forEach(function (fig) {
+    var items = Array.prototype.slice.call(fig.querySelector(".slides-stage").children);
+    var count = fig.querySelector(".slides-count");
+    var prev = fig.querySelector(".slides-prev");
+    var next = fig.querySelector(".slides-next");
+    var i = 0;
+    function show(n) {
+      i = Math.max(0, Math.min(items.length - 1, n));
+      items.forEach(function (el, k) {
+        el.classList.toggle("is-current", k === i);
+        if (k === i) { el.removeAttribute("aria-hidden"); } else { el.setAttribute("aria-hidden", "true"); }
+      });
+      count.textContent = (i + 1) + " / " + items.length;
+      prev.disabled = i === 0;
+      next.disabled = i === items.length - 1;
+    }
+    prev.addEventListener("click", function () { show(i - 1); });
+    next.addEventListener("click", function () { show(i + 1); });
+    fig.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        show(i + (e.key === "ArrowLeft" ? -1 : 1));
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+    var x0 = null, swiped = false;
+    var stage = fig.querySelector(".slides-stage");
+    stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; swiped = false; });
+    stage.addEventListener("pointerup", function (e) {
+      if (x0 === null) { return; }
+      var dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) { swiped = true; show(i + (dx < 0 ? 1 : -1)); }
+    });
+    // A swipe isn't a tap: don't open the enlarged view after one.
+    stage.addEventListener("click", function (e) {
+      if (swiped) { e.stopPropagation(); swiped = false; }
+    }, true);
+    show(0);
+  }); });
+
   // Left and right arrow keys go to the previous and next project, unless
   // the reader is typing, using a video's controls, or looking at an
   // enlarged image.
@@ -480,7 +593,7 @@
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") { return; }
     var t = e.target;
-    if (t.closest && t.closest("input, textarea, select, video, audio, [contenteditable], pre")) { return; }
+    if (t.closest && t.closest("input, textarea, select, video, audio, [contenteditable], pre, .media-slides")) { return; }
     if (root.classList.contains("lightbox-open")) { return; }
     var link = document.querySelector(e.key === "ArrowLeft" ? 'a[rel="prev"]' : 'a[rel="next"]');
     if (link) { window.location.href = link.href; }

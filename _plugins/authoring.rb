@@ -9,12 +9,19 @@
 #
 #   Images   An image on its own line becomes a figure. An *italic line*
 #            directly under it (or under a <video>) becomes its caption.
+#   Groups   Several images on one line sit side by side, at equal heights,
+#            on every screen. A style line under them changes that:
+#              {: .slides}  one image at a time, with left/right arrows
+#              {: .stack}   side by side on computers, stacked on phones
+#            ![Plots](plots.pdf#pages) shows every page of a PDF as slides
+#            (#pages=2-4 for some of them).
 #   Tables   An *italic line* after a table (with a blank line between)
 #            becomes the table's caption.
 #
 # You shouldn't need to edit this file.
 
 require "strscan"
+require "open3"
 
 module PageAuthoring
   MARKDOWN_EXTS = %w[.md .markdown].freeze
@@ -139,17 +146,94 @@ module PageAuthoring
     # A table, then a paragraph that is only an italic line.
     TABLE_CAPTION = %r{(<table\b(?:(?!</table>).)*</table>)\s*<p>\s*#{CAPTION}\s*</p>}m
 
+    # A paragraph of two or more images (on one line, or on lines with no
+    # blank line between), maybe with a style class from {: .slides} and a
+    # caption: in the same paragraph, or (after a style line) the next one.
+    GROUP_PARA = %r{<p(?:\s+class="([^"]*)")?>\s*(#{IMG}(?:\s*(?:<br\s*/?>)?\s*#{IMG})+)\s*(?:(?:<br\s*/?>)?\s*#{CAPTION}\s*)?</p>(?:(\s*)<p>\s*#{CAPTION}\s*</p>)?}m
+    PDF_PAGES = %r{<img\b[^>]*?\bsrc="([^"]+?\.pdf)#pages(?:=([0-9,\- ]+))?"[^>]*>}i
+
     module_function
 
     SIZE_ATTR = /\s(width|height)="([^"]+)"/
 
-    def apply(html)
+    def apply(html, doc = nil)
       html = html.gsub(/<img\b[^>]*>/) { |img| sized(img) }
+      html = html.gsub(PDF_PAGES) { pdf_pages(Regexp.last_match(0), Regexp.last_match(1), Regexp.last_match(2), doc) }
+      html = html.gsub(GROUP_PARA) do
+        m = Regexp.last_match
+        classes = m[1].to_s.split
+        items = m[2].scan(IMG)
+        caption = m[3]
+        trailing = m[5]
+        # A caption paragraph after a style line belongs to the group too.
+        if trailing && caption.nil? && !classes.empty?
+          caption = trailing
+          trailing = nil
+        end
+        out = group(items, classes, caption)
+        trailing ? out + m[4].to_s + "<p><em>#{trailing}</em></p>" : out
+      end
       html = html.gsub(IMAGE_PARA) { figure(lazy(Regexp.last_match(1)), Regexp.last_match(2)) }
       html = html.gsub(VIDEO_CAPTION) { figure(Regexp.last_match(1), Regexp.last_match(2)) }
       html.gsub(TABLE_CAPTION) do
         "<figure class=\"table\">#{Regexp.last_match(1)}<figcaption>#{Regexp.last_match(2).strip}</figcaption></figure>"
       end
+    end
+
+    # Side by side (a row) or one at a time (slides).
+    def group(items, classes, caption)
+      cap = caption.to_s.strip.empty? ? "" : "<figcaption>#{caption.strip}</figcaption>"
+      slides = classes.include?("slides") || items.any? { |i| i.include?('data-group="slides"') }
+      if slides
+        imgs = items.map { |i| i.sub(/\sloading="[^"]*"/, "") }
+        prev = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        nxt = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        %(<figure class="media-slides" tabindex="0" aria-roledescription="slides"><div class="slides-stage">#{imgs.join}</div>) +
+          %(<div class="slides-bar"><button type="button" class="slides-prev" aria-label="Previous">#{prev}</button>) +
+          %(<span class="slides-count" aria-live="polite">1 / #{imgs.size}</span>) +
+          %(<button type="button" class="slides-next" aria-label="Next">#{nxt}</button></div>#{cap}</figure>)
+      else
+        extra = classes.include?("stack") ? " stack" : ""
+        %(<figure class="media-row#{extra}"><div class="media-row-items" style="--n: #{items.size}">#{items.map { |i| lazy(i) }.join}</div>#{cap}</figure>)
+      end
+    end
+
+    # ![Plots](plots.pdf#pages) -> one image per page (#pages=2-4: some pages),
+    # marked to show as slides. The PDF plugin turns each page into a picture.
+    def pdf_pages(img, src, range, doc)
+      count = pdf_page_count(src, doc)
+      pages = parse_range(range, count)
+      pages = [1] if pages.empty?
+      alt = img[/\salt="([^"]*)"/, 1].to_s
+      pages.map do |n|
+        page_img = img.sub(/\ssrc="[^"]*"/, %( src="#{src}#page=#{n}"))
+        page_img = page_img.sub(/\salt="[^"]*"/, %( alt="#{alt}#{alt.empty? ? "" : ", "}page #{n}"))
+        page_img.sub("<img ", '<img data-group="slides" ')
+      end.join(" ")
+    end
+
+    def parse_range(range, count)
+      return (1..count).to_a if range.nil? || range.strip.empty?
+
+      range.split(",").flat_map do |part|
+        a, b = part.strip.split("-").map(&:to_i)
+        b ? (a..b).to_a : [a]
+      end.select { |n| n >= 1 && n <= count }.uniq
+    end
+
+    def pdf_page_count(src, doc)
+      return 1 unless doc
+      site = doc.site
+      url = doc.url.to_s
+      dir = url.end_with?("/") ? url : File.dirname(url) + "/"
+      path = src.start_with?("/") ? src : dir + src
+      file = File.join(site.source, File.expand_path(path, "/"))
+      out, _err, status = Open3.capture3("pdfinfo", file)
+      return 1 unless status.success?
+      (out[/^Pages:\s+(\d+)/, 1] || "1").to_i
+    rescue Errno::ENOENT
+      Jekyll.logger.warn "PDF pages:", "pdfinfo isn't installed (brew install poppler); showing page 1 only."
+      1
     end
 
     def figure(media, caption)
@@ -186,5 +270,5 @@ Jekyll::Hooks.register [:pages, :documents], :pre_render do |doc, payload|
 end
 
 Jekyll::Hooks.register [:pages, :documents], :post_convert do |doc|
-  doc.content = PageAuthoring::Figures.apply(doc.content) if PageAuthoring.markdown?(doc)
+  doc.content = PageAuthoring::Figures.apply(doc.content, doc) if PageAuthoring.markdown?(doc)
 end

@@ -90,7 +90,9 @@ IMAGE (put the file in this folder)
 PDF FIGURES (straight from a paper): write them like any image
   ![A plot](plot.pdf)
   ![A plot](plot.pdf#page=2)        another page of the PDF
-  They become pictures when the site is built. Needs pdftoppm on your Mac
+  ![Plots](plots.pdf#pages)         every page, as slides (see SLIDES)
+  ![Plots](plots.pdf#pages=2-4)     just some pages
+  They become pictures when the site is built. Needs poppler on your Mac
   once:  brew install poppler
 
 IMAGE SIZE (default is the full column width; any image scales up or down)
@@ -124,8 +126,25 @@ VIDEO (an .mp4 file in this folder)
   that should wait for a click, like one with narration:
   <video class="manual" src="talk.mp4" controls></video>
 
-SIDE BY SIDE (images or short clips)
-  {% include row.html images="a.jpg, b.jpg" caption="Optional caption." %}
+SIDE BY SIDE: put the images on one line. They keep the same layout on
+  every screen (smaller on a phone; tap one to enlarge it) and line up at
+  the same height. The caption goes underneath, as for one image:
+  ![Before](before.jpg) ![After](after.jpg)
+  *Before and after.*
+
+  Two image lines with no blank line between them count as one line, so
+  leave a blank line between images that should be separate figures.
+
+STYLE LINE: a line right under the images changes how they show:
+  ![One](a.jpg) ![Two](b.jpg) ![Three](c.jpg)
+  {: .slides}
+  *Optional caption.*
+    {: .slides}   SLIDES: one at a time, with left/right arrows (or swipe)
+    {: .stack}    side by side on a computer, stacked on a phone (for
+                  pictures too detailed to shrink)
+
+SHORT CLIPS SIDE BY SIDE (videos can't go on an image line):
+  {% include row.html images="a.mp4, b.mp4" caption="Optional caption." %}
 
 YOUTUBE (for longer videos; unlisted works)
   {% include youtube.html link="https://youtu.be/..." caption="Optional caption." %}

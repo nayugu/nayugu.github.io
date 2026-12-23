@@ -521,14 +521,19 @@
     line-height: 1.45;
     color: var(--back-link);
   }
+  /* Side by side: the same on every screen. Each picture's share of the
+     width follows its shape, so they all come out the same height (set in
+     the page's script); until then, equal widths. */
   .page .media-row-items {
-    display: grid;
-    grid-template-columns: repeat(var(--n, 2), 1fr);
+    display: flex;
     gap: 0.75rem;
-    align-items: start;
+    align-items: flex-start;
   }
+  .page .media-row-items > * { flex: 1 1 0; min-width: 0; width: 100%; height: auto; }
+  /* {: .stack} : side by side on computers, one above the other on phones */
   @media (max-width: 600px) {
-    .page .media-row-items { grid-template-columns: 1fr; }
+    .page .media-row.stack .media-row-items { flex-direction: column; }
+    .page .media-row.stack .media-row-items > * { flex: none !important; }
   }
   .page .embed-frame {
     aspect-ratio: 16 / 9;
