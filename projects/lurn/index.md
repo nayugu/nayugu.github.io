@@ -52,7 +52,7 @@ measure.
 The middle row shows where LURN was actually wrong; the bottom row shows
 where it expected to be wrong. The two match closely.
 
-To measure this, each method ranks pixels from least to most trustworthy, and
+To measure this quantitatively, each method ranks pixels from least to most trustworthy, and
 AUSE measures how far that ranking is from a perfect one.
 
 | Ranking | AUSE EPE (px) | AUSE D1 (%) |
@@ -75,7 +75,7 @@ wrong pixels.
 I designed LURN around three goals:
 
 1. **Accurate, dense depth maps.** SGM is already right for about 85% of pixels, so rather than predicting depth from scratch, LURN only corrects what SGM gets wrong. The locality of those errors makes a CNN a natural choice.
-2. **Low computational cost.** This mainly comes from the premise: SGM has already done the expensive part, matching, so LURN skips it entirely. This allows LURN to stay small, at about 105,000 parameters.
+2. **Low computational cost.** This mainly comes from the premise: SGM has already done the expensive part, matching, so LURN skips it entirely. This allows LURN to stay small, at about 105k parameters.
 3. **Uncertainty awareness.** LURN is trained with a Laplace NLL loss, which makes the uncertainty directly interpretable. It is also produced in a single pass, by a convolutional head.
 
 There is more to it than fits here, all detailed in the [report](lurn_report.pdf). I highly recommend reading it if you want more information!
