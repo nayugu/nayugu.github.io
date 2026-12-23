@@ -78,7 +78,7 @@ I designed LURN around three goals:
 2. **Low computational cost.** This mainly comes from the premise: SGM has already done the expensive part, matching, so LURN skips it entirely. This allows LURN to stay small, at about 105k parameters.
 3. **Uncertainty awareness.** LURN is trained with a Laplace NLL loss, which makes the uncertainty directly interpretable. It is also produced in a single pass, by a convolutional head.
 
-There is more to it than fits here, all detailed in the [report](lurn_report.pdf). I highly recommend reading it if you want more information!
+There is more to it than fits here, detailed in the [report](lurn_report.pdf). I highly recommend reading it if you want more information!
 
 ## Conclusion
 
