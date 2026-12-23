@@ -9,7 +9,7 @@ links:
     url: https://github.com/nayugu
   - label: linkedin.com/in/nayugu
     url: https://www.linkedin.com/in/nayugu/
-  - label: Coursework
+  - label: Relevant Coursework
     url: /coursework.html
     icon: book
 ---
