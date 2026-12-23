@@ -339,6 +339,10 @@
   .project-end:not(:has(.pager-link)) { border-top: 0; padding-top: 0; }
   .project-end:not(:has(.pager-link)) a.all-work { margin-top: 0; }
   .project-end:not(:has(.pager-link)) { row-gap: 0; }   /* no empty row above it either */
+  /* The end in one rhythm: a big pause, then previous/next and All work
+     close together (one way onward), then a quieter gap to the copyright. */
+  .main .project-end:has(.pager-link) a.all-work { margin-top: 0.45rem; }
+  .main:has(.project-end) { padding-bottom: 6px !important; }
   /* After the appendix row, its line is enough: no second divider */
   .appendix + .project-end { border-top: 0; margin-top: 2.5rem; padding-top: 0; }
   /* The end of the page is the biggest break on it: as much room as a new
