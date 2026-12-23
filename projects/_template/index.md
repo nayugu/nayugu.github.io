@@ -23,8 +23,9 @@ layout: project
 title: Drone Landing        # the browser-tab title
 # Under the title, like a paper's venue: where and when (course, lab, or event)
 venue: Northeastern University, CS 5330, Fall 2026
-# Only for a project with collaborators (you first, as first author):
-# authors: Nathan Gu, Jane Doe
+# Only for a project with collaborators (you first, as first author). Names
+# can link to people's pages:
+# authors: "Nathan Gu, [Jane Doe](https://janedoe.com)"
 # links:                    # optional links under the title
 #   - label: Report
 #     url: report.pdf        # a file in this folder, or any URL
@@ -152,6 +153,16 @@ YOUTUBE (for longer videos; unlisted works)
 LINKS (buttons under the title: code, report, video): set links: in the
   front matter at the top of this file. Link to the GitHub repo for code
   rather than pasting it here.
+
+A PAPER YOU LED (first author, major contribution): the same page, plus
+  authors: in the front matter (you first), the venue, Paper/Code/Video
+  buttons, and a citation at the end. Every code block gets a Copy button:
+  ## Citation
+  ```bibtex
+  @inproceedings{gu2027name, title = {...}, author = {Gu, Nathan and ...}, ...}
+  ```
+  In _data/work.yml, give it a card with  label: "Paper · ICRA 2028"  and a
+  Research entry whose link: is this page. See projects/example-paper/.
 
 APPENDIX (optional: a collapsed row at the very end, for deep-dive material
   like the full model, extra plots, or derivations; the words after

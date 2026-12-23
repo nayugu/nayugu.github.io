@@ -442,6 +442,23 @@
   @media (prefers-reduced-motion: reduce) {
     .media-slides .slides-stage > * { transition: none; }
   }
+
+  /* ---------- Code blocks: a Copy button in the corner (e.g. for a BibTeX citation) ---------- */
+  .page div.highlighter-rouge, .page figure.highlight { position: relative; }
+  .code-copy {
+    position: absolute; top: 8px; right: 8px;
+    padding: 3px 9px; border: 0; border-radius: 6px;
+    font: inherit; font-size: 0.75rem; font-weight: 500;
+    color: var(--back-link);
+    background: color-mix(in srgb, var(--back-link) 14%, transparent);
+    cursor: pointer;
+    opacity: 0; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .page div.highlighter-rouge:hover .code-copy,
+  .page figure.highlight:hover .code-copy,
+  .code-copy:focus-visible, .code-copy.copied { opacity: 1; }
+  @media (hover: none) { .code-copy { opacity: 1; } }
+  .code-copy:hover { color: var(--back-link-hover); }
 </style>
 <noscript><style>
   nav.nav-header, .theme-switch-wrap .theme-switch, .local-badge, .toc-inner {
@@ -638,6 +655,29 @@
     // Coming back with Back/Forward can restore the page as it was; treat
     // that as a new visit too.
     window.addEventListener("pageshow", function (e) { if (e.persisted) { arm(); } });
+  });
+
+  // Code blocks get a Copy button (handy for a citation or a command).
+  whenReady(function () {
+    document.querySelectorAll(".page div.highlighter-rouge, .page figure.highlight").forEach(function (box) {
+      if (box.parentElement.closest(".highlighter-rouge, figure.highlight")) { return; }
+      var code = box.querySelector("pre code") || box.querySelector("pre");
+      if (!code) { return; }
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "code-copy"; btn.textContent = "Copy";
+      btn.addEventListener("click", function () {
+        var text = code.innerText.replace(/\n$/, "");
+        function done() {
+          btn.textContent = "Copied"; btn.classList.add("copied");
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        }
+      });
+      box.appendChild(btn);
+    });
   });
 
   // Left and right arrow keys go to the previous and next project, unless

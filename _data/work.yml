@@ -26,9 +26,17 @@
 #    image_position: (optional) Which part of the picture to keep when
 #              it's cropped: top, bottom, left, right, or center
 #              (the default). E.g.  image_position: top
+#    label:    (optional) A quiet line at the bottom of the card saying
+#              what kind of work it is, e.g. "Paper · ICRA 2028". Titles
+#              stay lined up whether or not a card has one.
 #    short_title: (optional) A shorter name for the previous/next links
 #              between projects, e.g. "LURN" for a long title. Without
 #              it, a long title is cut off with "…".
+#
+#  Research papers get a project page only when you're the first author
+#  with a major contribution: give it a card here (label: "Paper · venue")
+#  and a Research entry below whose link: is the page. For other papers,
+#  just a Research entry, linking to the lab's page or the paper.
 #
 #  To add a project page: copy the folder projects/_template/,
 #  rename the copy (e.g. projects/my-thing/), then add a card below
@@ -46,15 +54,30 @@ projects:
 #  RESEARCH  (the list below the cards)
 # ------------------------------------------------------------
 #    title:    Paper title
-#    authors:  Author list. Put **two asterisks** around your name to bold it.
-#    venue:    Venue or status and year, e.g. "ICRA 2026" or "Under review, 2026"
-#    summary:  One line about the paper
-#    links:    (optional) Any number of label/url pairs, e.g.
+#    link:     (optional) Where the title and picture go: the project page
+#              if there is one (yours or the lab's), otherwise the paper.
+#    authors:  Author list. Put **two asterisks** around your name to bold
+#              it, and a * after names with equal contribution.
+#    venue:    Venue or status and year, e.g. "ICRA 2026" or "Under review"
+#    note:     (optional) An honor, shown in bold after the venue: "Oral"
+#    role:     (optional) One line on your part: what you did. On a paper
+#              with many authors, it's what readers most want to know.
+#    image:    (optional) A small picture on the left: the paper's teaser
+#              figure works best. A path from the site's top folder, e.g.
+#              images/research/paper.jpg, or a short .mp4 loop. Shown as
+#              the same wide 16:9 box as project cards, cropped to fit.
+#    image_position: (optional) Which part to keep when it's cropped:
+#              top, bottom, left, right, or center (the default).
+#    links:    (optional) Any number of label/url pairs; each gets an icon
+#              from its address (paper, code, video...), e.g.
 #                links:
-#                  - label: PDF
+#                  - label: Paper
 #                    url: https://arxiv.org/abs/...
 #                  - label: Code
 #                    url: https://github.com/...
+#
+#  Before listing a paper that isn't public yet (under review), check with
+#  your PI; until it's on arXiv, list it with no links, or leave it off.
 # ------------------------------------------------------------
 
 research:
@@ -68,6 +91,12 @@ research:
 # ------------------------------------------------------------
 
 local_projects:
+  - title: "GraspPrior: Learning Dexterous Grasps from Human Video"
+    short_title: "GraspPrior"
+    label: "Paper · Example Conference 2027"
+    summary: "Robot hands learn where and how to grasp from ordinary videos of people."
+    link: /projects/example-paper/
+    image: sample-wide.jpg
   - title: "Example page"
     summary: "Everything a project page can do. Only on your local preview."
     link: /projects/example/
@@ -77,3 +106,42 @@ local_projects:
     summary: "For trying navigation between projects. Only on your local preview."
     link: /projects/example-2/
     image: sample-b.jpg
+
+#  Sample research entries, to see the layout on your local preview.
+local_research:
+  - title: "GraspPrior: Learning Dexterous Grasps from Human Video"
+    link: /projects/example-paper/      # your own page: you led this paper
+    authors: "**Nathan Gu**, A. Advisor"
+    venue: "Example Conference 2027"
+    note: "Oral"
+    image: projects/example-paper/sample-wide.jpg
+    links:
+      - label: Paper
+        url: https://arxiv.org/abs/0000.00000
+      - label: Code
+        url: https://github.com/nayugu
+  - title: "An example paper from a lab, where you contributed a part"
+    link: https://example.com           # the lab's project page
+    authors: "A. Author, B. Author, **Nathan Gu**, C. Advisor"
+    venue: "Example Conference 2027"
+    role: "One line on your part, e.g. built the data pipeline and ran the hardware experiments."
+    image: projects/example/sample-b.jpg
+    links:
+      - label: Paper
+        url: https://arxiv.org/abs/0000.00000
+      - label: Project page
+        url: https://example.com
+  - title: "An example with a short video loop as its picture"
+    link: https://github.com/nayugu
+    authors: '**Nathan Gu**\*, A. Author\*, B. Author'   # \* shows a plain * (equal contribution)
+    venue: "Preprint, 2027"
+    role: "The * marks equal contribution. Videos play silently on loop, like a GIF."
+    image: projects/example/sample-clip.mp4
+    links:
+      - label: Paper
+        url: https://arxiv.org/abs/0000.00000
+      - label: Video
+        url: https://youtu.be/example
+  - title: "An example under review, with no picture or links yet"
+    authors: "A. Author, **Nathan Gu**, B. Author"
+    venue: "Under review"

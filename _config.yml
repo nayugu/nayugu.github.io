@@ -57,6 +57,7 @@ url: "https://nayugu.github.io"
 local_only:
   - projects/example
   - projects/example-2
+  - projects/example-paper
 
 local_navigation:
   # - name: "Work"

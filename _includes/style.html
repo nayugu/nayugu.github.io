@@ -173,24 +173,79 @@
     margin: 2rem 0 0;
   }
 
-  /* ---------- Research entries ---------- */
-  .entry { margin-bottom: 1.4rem; }
-  .entry h3 { margin: 0 0 0.15rem; }
-  .entry .meta {
-    font-size: 0.95rem;
-    opacity: 0.7;
-    margin: 0 0 0.3rem;
+  /* ---------- Research entries: a picture on the left, the paper beside it ---------- */
+  /* Three quiet layers, like a good paper listing: the title; the record
+     (authors, venue) in gray as one tight block, with your name standing
+     out; then, after a pause, the human part (your role) and the links.
+     Lines stay short and entries get room, so the list breathes. */
+  .pubs { display: flex; flex-direction: column; gap: 3rem; margin-top: 1.25rem; }
+  .pub {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;      /* the text block sits level with the picture's middle */
   }
-  .entry .links {
-    font-size: 0.95rem;
-    margin-top: 0.3rem;
+  .pub:not(.has-thumb) { grid-template-columns: minmax(0, 1fr); }
+  .pub-body { max-width: 640px; }
+  .pub-thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(128, 128, 128, 0.12);
+  }
+  .pub-thumb img, .pub-thumb video {
+    display: block;
+    width: 100% !important;     /* over the theme's own image width */
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    object-fit: cover;
+  }
+  .page .pub-title { font-size: 1.08rem; font-weight: 600; line-height: 1.35; margin: -0.15rem 0 0.3rem; }
+  .page .pub-title a { color: inherit !important; text-decoration: none !important; }
+  @media (hover: hover) {
+    .page .pub-title a:hover { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  }
+  .page .pub-body p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+  /* The record: gray, one block; your name in the text color */
+  .page .pub-authors, .page .pub-venue { color: var(--back-link); }
+  .page .pub-authors strong { color: var(--body-color); font-weight: 500; }
+  .page .pub-venue strong { color: var(--body-color); font-weight: 500; }
+  /* After a pause: what you did, then where to read more */
+  .page .pub-role { margin-top: 0.55rem !important; color: var(--body-color); }
+  .page p.link-line.pub-links { margin-top: 0.45rem !important; gap: 0.35rem 1.1rem; }
+  .page p.link-line.pub-links a { font-size: 0.88rem; font-weight: 500; color: var(--back-link) !important; }
+  .page p.link-line.pub-links .link-icon { width: 14px; height: 14px; }
+  /* With a mouse, the links rest dimmed and come up when you point at the
+     entry, so a list of papers reads as titles and pictures first. They're
+     always there (and full strength on touch screens), just quieter. */
+  @media (hover: hover) {
+    .page p.link-line.pub-links { opacity: 0.55; transition: opacity 0.25s ease; }
+    .pub:hover p.link-line.pub-links, .pub:focus-within p.link-line.pub-links { opacity: 1; }
+    .page p.link-line.pub-links a:hover { color: var(--body-color) !important; }
+    .pub-thumb img, .pub-thumb video { transition: transform 0.4s ease; }
+    .pub:hover .pub-thumb img, .pub:hover .pub-thumb video { transform: scale(1.025); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pub:hover .pub-thumb img, .pub:hover .pub-thumb video { transform: none; }
+  }
+  /* Narrower windows: the picture above the text (side by side, the text
+     would wrap and run past the picture's bottom edge). */
+  @media (max-width: 1235px) {
+    .pub { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; align-items: start; }
+    .pub-thumb { max-width: 520px; }
+  }
+  @media (max-width: 600px) {
+    .pubs { gap: 2.25rem; }
+    .pub-thumb { max-width: none; }
   }
 
   /* ---------- Project cards (whole card clickable) ---------- */
   .projects {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 26px;
     margin-top: 0.8rem;
   }
   @media (max-width: 900px) {
@@ -250,14 +305,36 @@
     border-radius: 0;
     object-fit: cover;
   }
-  .card-body { padding: 14px 16px 16px; }
+  /* Card text: room on every side, a calm title, and a summary in a
+     softer gray that reads as the second thing, not a block of text. */
+  .card-body { padding: 18px 20px 20px; }
+  /* label: on a card ("Paper · ICRA 2028"): a quiet line pinned to the card's
+     bottom, so titles still line up across a row whether or not a card has
+     one, and the labels line up with each other. */
+  .card { display: flex; flex-direction: column; }
+  .card-body { flex: 1; display: flex; flex-direction: column; }
+  .card-body p.card-label {
+    order: 3;
+    margin: auto 0 0 !important;
+    padding-top: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--back-link);
+    opacity: 1;
+  }
   .card-body h3 {
-    font-size: 1.05rem;
-    margin: 0 0 0.3rem;
+    color: var(--body-color);   /* the theme's heading gray was dim in dark mode */
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    margin: 0 0 0.4rem;
   }
   .card-body p {
-    font-size: 0.92rem;
-    opacity: 0.75;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--body-color) 68%, transparent);
     margin: 0;
   }
   .card-links {
