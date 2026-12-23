@@ -40,7 +40,7 @@ projects:
     link: /projects/lurn/
     short_title: "LURN"
     image: /projects/lurn/card.png
-    summary: A small network that makes classical stereo depth roughly twice as accurate and knows where it's likely wrong.
+    summary: A small network that makes classical stereo depth roughly twice as accurate and knows where it is likely wrong.
 
 # ------------------------------------------------------------
 #  RESEARCH  (the list below the cards)
