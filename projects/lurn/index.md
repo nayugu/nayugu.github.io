@@ -88,9 +88,10 @@ LURN has three main limitations:
 
 2. **It struggles with fine detail.** LURN reliably finds the regions where errors are likely, but it has trouble isolating which individual parts need fixing. In the example below, it correctly predicted that the side of the car contained many errors, but its correction to the side mirror broke a prediction SGM had gotten right.
 
-   {% include row.html images="figures/car-raw-sgm.png, figures/car-lurn.png" caption="Error on a car's side, before (raw SGM, left) and after (LURN, right). Warmer = larger error. The mirror, correct before, is wrong after." %}
+![Raw SGM](figures/car-raw-sgm.png) ![LURN](figures/car-lurn.png)
+*Figure 4. Error on a car's side, before (raw SGM, left) and after (LURN, right). Warmer = larger error. The mirror, correct before, is wrong after.*
 
-3. **Deep stereo methods are far more accurate.** RAFT-Stereo, for example, reaches 1.96% D1 on KITTI's test set, at a much higher computational cost.
+1. **Deep stereo methods are far more accurate.** RAFT-Stereo, for example, reaches 1.96% D1 on KITTI's test set, at a much higher computational cost.
 
 Giving LURN the right image too could improve fine detail, since it could then check its corrections against both views. And the core idea, refining a fast but imperfect estimate and predicting where to trust it, isn't specific to stereo. Applying it to other per-pixel tasks, like optical flow or depth completion, is a natural next step.
 
