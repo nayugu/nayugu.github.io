@@ -36,11 +36,11 @@
 # ------------------------------------------------------------
 
 projects:
-  title: "LURN: Lightweight Uncertainty-Aware Refinement of Semi-Global Matching"
-  link: /projects/lurn/
-  short_title: "LURN"
-  image: /projects/lurn/card.png
-  summary: A small network that makes classical stereo depth roughly twice as accurate and shows where to trust it.
+  - title: "LURN: Lightweight Uncertainty-Aware Refinement of Semi-Global Matching"
+    link: /projects/lurn/
+    short_title: "LURN"
+    image: /projects/lurn/card.png
+    summary: A small network that makes classical stereo depth roughly twice as accurate and shows where to trust it.
 
 # ------------------------------------------------------------
 #  RESEARCH  (the list below the cards)
