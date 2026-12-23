@@ -170,6 +170,23 @@
     min-width: 100%;   /* follows the picture's width; never widens the figure */
   }
 
+  /* ---------- Reading text: room between paragraphs, even edges ---------- */
+  .page > p {
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+  /* Justified, like a paper, with hyphenation so the word spacing stays
+     even. Phones keep a ragged edge: on a narrow column, justifying leaves
+     big gaps between words. */
+  @media (min-width: 600px) {
+    .page > p {
+      text-align: justify;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      text-wrap: pretty;
+    }
+  }
+
   /* ---------- Back arrow, top left, always there ---------- */
   /* The arrow stays while you read; "All work" appears beside it when the
      top bar does, in the same style as the bar's links. */
