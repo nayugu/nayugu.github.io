@@ -57,7 +57,7 @@ The middle row shows where LURN was actually wrong; the bottom row shows
 where it expected to be wrong. The two match closely.
 
 To measure this quantitatively, each method ranks pixels from least to most trustworthy, and
-AUSE measures how far that ranking is from a perfect one.
+AUSE measures how far that ranking is from a perfect one (lower is better).
 
 LURN's uncertainty $b$ comes far closer than SGM's left-right check: 0.22
 versus 0.52 pixels in average error, and 0.40 versus 2.65 points in badly
@@ -81,12 +81,12 @@ LURN has three main limitations:
 
 2. **It struggles with fine detail.** LURN reliably finds the regions where errors are likely, but it has trouble isolating which individual parts need fixing. In the example below, it correctly predicted that the side of the car contained many errors, but its correction to the side mirror broke a prediction SGM had gotten right.
 
-![Raw SGM](figures/car-raw-sgm.png) ![LURN](figures/car-lurn.png)
-{: width="60%"}
+   ![Raw SGM](figures/car-raw-sgm.png) ![LURN](figures/car-lurn.png)
+   {: width="60%"}
 
-*Figure 3. Error on a car's side, before (raw SGM, left) and after (LURN, right). Warmer = larger error. The mirror, correct before, is wrong after.*
+   *Figure 3. Error on a car's side, before (raw SGM, left) and after (LURN, right). Warmer = larger error. The mirror, correct before, is wrong after.*
 
-1. **Deep stereo methods are far more accurate.** RAFT-Stereo, for example, reaches 1.96% D1 on KITTI's test set, at a much higher computational cost.
+3. **Deep stereo methods are far more accurate.** RAFT-Stereo, for example, reaches 1.96% D1 on KITTI's test set, at a much higher computational cost.
 
 Giving LURN the right image too could improve fine detail, since it could then check its corrections against both views. And the core idea, refining a fast but imperfect estimate and predicting where to trust it, isn't specific to stereo. Applying it to other per-pixel tasks, like optical flow or depth completion, is a natural next step.
 
