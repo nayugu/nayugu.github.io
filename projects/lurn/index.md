@@ -39,7 +39,7 @@ shows it fixes far more pixels (blue) than it breaks (red).
 | Raw SGM | 14.64 | 14.88 | 3.68 |
 | Post-processed SGM | 13.15 | 13.37 | 3.34 |
 | LURN (ours) | **7.08** | **7.36** | **1.46** |
-{: width="75%"}
+{: width="65%"}
 
 *Table 1: Errors on the KITTI 2015 validation split (43 scenes). D1 and bad-3: share of pixels that are badly wrong. EPE: average error in pixels. Lower is better.*
 
