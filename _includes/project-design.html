@@ -204,15 +204,33 @@
   /* A figure hugs its picture and sits centered, so its caption wraps at the
      picture's width instead of running past it. (Pictures you size yourself,
      media rows, and YouTube embeds keep the full column.) */
-  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table):not(.media-slides) {
+  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table):not(.media-slides):not(.sized-img) {
     width: fit-content;
     max-width: 100%;
+    /* never narrower than a comfortable reading line, so a small picture
+       doesn't get a tall, thin caption (the picture stays centered) */
+    min-width: min(28rem, 100cqw);
     margin-left: auto;
     margin-right: auto;
   }
-  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table):not(.media-slides) > figcaption {
+  .page > figure:not(:has(img[width], img[height], img[style])):not(.media-row):not(.video-embed):not(.table):not(.media-slides):not(.sized-img) > figcaption {
     width: 0;
-    min-width: 100%;   /* follows the picture's width; never widens the figure */
+    min-width: 100%;   /* follows the figure's width; never widens it */
+  }
+  /* Captions follow what they describe: as wide as the picture, group or
+     table, but never narrower than a comfortable reading line (28rem, about
+     60 characters) and never wider than the column. A caption wider than
+     its figure stays centered under it. */
+  .page { container-type: inline-size; }   /* lets captions measure the column (100cqw) */
+  .page figure:is(.sized-img, .media-row.sized, .media-slides.sized, .table.sized) > figcaption {
+    min-width: min(28rem, 100cqw);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .page figure.sized-img > img { width: 100% !important; max-width: 100% !important; }
+  @media (min-width: 601px) {
+    .page figure.table.sized { overflow: visible; }   /* lets its caption reach the reading width */
   }
 
   /* ---------- Spacing: a gap shows where things begin and end ---------- */

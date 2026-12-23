@@ -196,6 +196,13 @@ module PageAuthoring
           trailing = nil
         end
         out = figure(lazy(img), caption)
+        # A width you set sizes the figure itself (the image then fills it), so
+        # the caption follows the image's width, as it does for groups and
+        # tables. (Height-only sizes stay on the image.)
+        if (w = img[/\sstyle="width:\s*([^;"]+);?"/, 1]) && img !~ /<a\b/
+          bare = img.sub(/\sstyle="[^"]*"/, "").sub(/\swidth="[^"]*"/, "")
+          out = figure(lazy(bare), caption).sub("<figure>", %(<figure class="sized-img" style="width: #{w}; margin-left: auto; margin-right: auto">))
+        end
         trailing ? out + m[4].to_s + "<p><em>#{trailing}</em></p>" : out
       end
       html = html.gsub(VIDEO_CAPTION) { figure(Regexp.last_match(1), Regexp.last_match(2)) }
