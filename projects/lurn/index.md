@@ -18,7 +18,7 @@ This project builds on the fact that classical methods are mostly correct: inste
 
 LURN is a small network that refines a landmark classical method, SGM. Its corrected depth predictions have **46%** fewer large errors than SGM's. At the same time, it tells you which pixels are likely wrong: removing the 20% most uncertain pixels removes **92%** of its errors. LURN remains fast, adding only **6%** to SGM's runtime on a GPU.
 
-I completed this project solo, as a sophomore, in a graduate computer vision course that expected teams of two. It was selected as one of the four most innovative projects out of 48.
+I completed this project solo, as a sophomore, in a [graduate computer vision course](/coursework.html#cs5330) that expected teams of two. It was selected as one of the four most innovative projects out of 48.
 
 ## Results
 

@@ -113,3 +113,79 @@ layout: default
 
   {{ content }}
 </div>
+
+{% comment %} Links to one course: /coursework.html#cs5330 (subject and number,
+   lowercase, no space) scrolls to that course, opens its description, and
+   briefly highlights it. On your local preview, each open description has a
+   "Copy link" button that copies that address, ready for a Markdown link. {% endcomment %}
+<style>
+  /* The browser lands the course about a third of the way down the window,
+     in one move; then a soft tint rises and fades so the eye finds it. */
+  .course { scroll-margin-top: 30vh; }
+  .course.course-flash { animation: course-flash 2.6s ease-in-out 0.2s; }
+  @keyframes course-flash {
+    0%   { background-color: transparent; }
+    20%  { background-color: color-mix(in srgb, var(--back-link-hover, #1d1d1f) 7%, transparent); }
+    100% { background-color: transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .course.course-flash { animation: none; }
+  }
+  .course-copy {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 0.6rem; padding: 0; border: 0; background: none;
+    font: inherit; font-size: 0.85rem; color: var(--back-link, #86868b);
+    cursor: pointer;
+  }
+  .course-copy:hover, .course-copy:focus-visible { color: var(--back-link-hover, #1d1d1f); }
+</style>
+<script>
+(function () {
+  var arriving = true;
+  function openCourse() {
+    var id = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    if (!id) { return; }
+    var course = document.getElementById(id);
+    if (!course || !course.classList.contains("course")) { return; }
+    if (course.tagName === "DETAILS") { course.open = true; }
+    // Where to land: the course about a third of the way down the window,
+    // but always far enough down that the black header is fully out of view.
+    var header = document.querySelector(".nav-header");
+    var headerEnd = header ? header.getBoundingClientRect().bottom + window.scrollY : 0;
+    var courseTop = course.getBoundingClientRect().top + window.scrollY;
+    var target = Math.max(courseTop - window.innerHeight * 0.3, Math.ceil(headerEnd));
+    course.style.scrollMarginTop = (courseTop - target) + "px";   // the browser's own jump agrees
+    // Arriving from another page: be in place before the page appears, rather
+    // than smooth-scrolling down after it does. Within the page, glide there.
+    window.scrollTo({ top: target, behavior: arriving ? "instant" : "smooth" });
+    arriving = false;
+    course.classList.remove("course-flash");
+    void course.offsetWidth;            // restart the highlight if it's the same course
+    course.classList.add("course-flash");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", openCourse);
+  } else {
+    openCourse();
+  }
+  window.addEventListener("hashchange", openCourse);
+
+  // Local preview only: "Copy link" puts the course's address on the clipboard.
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".course-copy");
+    if (!btn) { return; }
+    var link = btn.getAttribute("data-link");
+    var label = btn.querySelector("span");
+    function done() {
+      label.textContent = "Copied: " + link;
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { label.textContent = "Copy link"; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { window.prompt("Copy this link:", link); });
+    } else {
+      window.prompt("Copy this link:", link);
+    }
+  });
+})();
+</script>
