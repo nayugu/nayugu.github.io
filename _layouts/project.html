@@ -65,7 +65,19 @@ layout: default
         All work
       </a>
     </nav>
+    {% comment %} With a short name (short_title: in the card or this page's front
+       matter), phones show it large with the full title beneath, the way
+       project pages split "NeRF" from its paper title. Computers show the
+       full title as before. {% endcomment %}
+    {% assign short = page.short_title | default: card.short_title %}
+    {% if short and short != heading %}
+      {% assign short_prefix = short | append: ":" %}
+      {% assign subtitle = heading %}
+      {% if heading contains short_prefix %}{% assign subtitle = heading | remove_first: short_prefix | strip %}{% endif %}
+    <h1 class="has-short"><span class="title-full">{{ heading }}</span><span class="title-short" aria-hidden="true">{{ short }}</span><span class="title-sub" aria-hidden="true">{{ subtitle }}</span></h1>
+    {% else %}
     <h1>{{ heading }}</h1>
+    {% endif %}
     {% if summary %}<p class="project-summary">{{ summary }}</p>{% endif %}
     {% comment %} Who, where, and when, like a paper's authors and venue. {% endcomment %}
     {% if page.authors %}<p class="project-authors">{{ page.authors }}</p>{% endif %}

@@ -18,6 +18,14 @@ layout: default
 {%- if jekyll.environment != "production" and cw.show_planned_locally -%}{%- assign cw_preview = true -%}{%- endif -%}
 {% include style.html %}
 <style>
+  /* Phones: the photo lives on the About page; here the header is just the
+     name and the links, so the page's content starts right away. */
+  @media (max-width: 600px) {
+    .nav-header .nav-profile { display: none !important; }
+    .nav-header { padding-top: 18px !important; padding-bottom: 12px !important; }
+    .nav-header h1 { font-size: 1.5em !important; margin-top: 0 !important; }
+    .local-badge { display: none !important; }
+  }
   .nav-links .nav-link[href$="index.html"] {
     opacity: 1 !important;
     font-weight: 600 !important;

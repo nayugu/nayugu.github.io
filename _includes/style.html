@@ -151,6 +151,11 @@
     font-size: 1.05rem;
     margin: 0.35em 0;
   }
+  /* Phones: body text a touch smaller (16px), in proportion to the screen */
+  @media (max-width: 600px) {
+    .page p, .page li { font-size: 1rem; }
+    .page figcaption { font-size: 0.85rem; }
+  }
   .page h1,
   .page h2 {
     font-size: 1.8rem;
@@ -291,6 +296,18 @@
   .nav-header p {
     font-size: 1.2rem;
     margin: 0 0 0.6em;
+  }
+
+  /* ---------- Phones: a compact header, so the page starts sooner ---------- */
+  @media (max-width: 600px) {
+    .nav-header { padding-top: 18px !important; padding-bottom: 16px !important; }
+    .nav-header .nav-profile {
+      width: 88px !important; height: 88px !important;
+      min-width: 88px !important; min-height: 88px !important;
+      max-width: 88px !important; max-height: 88px !important;
+    }
+    .nav-header h1 { font-size: 1.9em !important; margin: 0.35em 0 0.1em !important; }
+    .nav-header .nav-links { margin-top: 0.2em !important; }
   }
 
   /* ---------- Phones: show links directly, no ☰ menu ---------- */

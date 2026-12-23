@@ -98,6 +98,12 @@
   @media (max-width: 600px) {
     .local-badge { display: none !important; }
     nav.nav-header { justify-content: flex-start !important; }
+    /* Phones: the bar's links or the grid icon, never both. While the bar
+       shows, the icon steps aside (the bar's Work link does the same job);
+       once the bar hides, the icon is the way back. */
+    .main a.back-float { transition: opacity 0.2s ease; }
+    html.top-shown .main a.back-float { opacity: 0; pointer-events: none; }
+    .main a.back-float span { display: none; }
   }
 
   /* ---------- Page layout ---------- */
@@ -129,6 +135,46 @@
   /* Solo projects have no authors line: the venue keeps the same distance
      from the summary that the authors line would have had */
   .page .project-header .project-summary + .project-venue { margin-top: 1.75rem !important; }
+  /* Short name + full title: computers show the full title only */
+  .project-header .title-short,
+  .project-header .title-sub { display: none; }
+
+  /* Phones: a title block sized for a narrow screen (the title in about
+     three lines, then the summary, venue, and links close beneath it), so the teaser shows up sooner. */
+  @media (max-width: 600px) {
+    .main { padding-top: 68px !important; }
+    .project-header { margin-bottom: 1.75rem !important; }
+    .page .project-header h1 { font-size: 1.4rem !important; line-height: 1.25 !important; }
+    /* Section headings scale down with it, so the title stays the largest
+       thing on the page, as on a computer. */
+    .page h2 { font-size: 1.3rem !important; margin-top: 3rem !important; }
+    .page h3 { font-size: 1.08rem !important; margin-top: 2.25rem !important; }
+    .page .project-header .project-summary { font-size: 0.95rem !important; margin-top: 0.4rem !important; }
+    .page .project-header .project-summary + .project-venue { margin-top: 0.9rem !important; }
+    .page .project-header .project-venue { font-size: 0.85rem !important; }
+    .page .project-header .project-links { margin-top: 0.6rem !important; }
+    /* Like headlines elsewhere: lines of even length (no lone last word)
+       and tighter type, so the lines read as one block. */
+    .page .project-header h1 { text-wrap: balance; letter-spacing: -0.01em; line-height: 1.18 !important; }
+    .page .project-header .project-summary { text-wrap: balance; }
+    /* With a short name: the name large, the full title beneath it. */
+    .project-header h1.has-short .title-full {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .project-header h1.has-short .title-short {
+      display: block; font-size: 2rem; line-height: 1.1; letter-spacing: -0.015em;
+    }
+    .project-header h1.has-short .title-sub {
+      display: block; margin-top: 0.4rem;
+      font-size: 1.02rem; font-weight: 600; line-height: 1.3; letter-spacing: 0;
+      text-wrap: balance;
+    }
+    /* The full title already says what it is, so the summary line would only
+       make the block top-heavy here; the Overview below covers it. */
+    .project-header h1.has-short + .project-summary { display: none; }
+    .project-header h1.has-short ~ .project-venue { margin-top: 0.9rem !important; }
+  }
   /* Links: the shared light text line (.link-line in style.html), centered */
   .project-links {
     justify-content: center;
