@@ -161,6 +161,9 @@ A PAPER YOU LED (first author, major contribution): the same page, plus
   ```bibtex
   @inproceedings{gu2027name, title = {...}, author = {Gu, Nathan and ...}, ...}
   ```
+  The citation's colors: citation_colors: mono (default), earth, sky, melon
+  or apple, set in _config.yml for the whole site, or in this page's front
+  matter.
   In _data/work.yml, give it a card with  label: "Paper · ICRA 2028"  and a
   Research entry whose link: is this page. See projects/example-paper/.
 

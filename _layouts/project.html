@@ -41,7 +41,10 @@ layout: default
 <a class="back-float" href="{{ '/work.html' | relative_url }}" aria-label="All work"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/></svg><span aria-hidden="true">All work</span></a>
 
 {% assign sections = content | split: '<h2 id="' %}
-<div class="page">
+{% comment %} citation_colors: mono (default), earth, sky, melon or apple, set in
+   _config.yml for the whole site, or in a page's front matter. {% endcomment %}
+{% assign cite_palette = page.citation_colors | default: site.citation_colors | default: "mono" %}
+<div class="page cite-{{ cite_palette }}">
 
   {% if sections.size > 3 %}
   <aside class="toc" aria-label="On this page">
