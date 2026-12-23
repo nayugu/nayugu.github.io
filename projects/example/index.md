@@ -124,6 +124,28 @@ A style line under the images changes how they show. `{: .stack}` keeps them sid
 
 *An italic line after a blank line is the table's caption.*
 
+### A narrower table
+
+A small table can be narrower than the column, centered, with a size line right under it (phones still show it full width):
+
+```markdown
+| Method   | Error (%) |
+|:---------|----------:|
+| Baseline | 13.15     |
+| Mine     | **7.08**  |
+{: width="55%"}
+
+*Caption, as usual.*
+```
+
+| Method   | Error (%) |
+|:---------|----------:|
+| Baseline | 13.15     |
+| Mine     | **7.08**  |
+{: width="55%"}
+
+*A table at 55% of the column, centered.*
+
 ## Approach
 
 ### PDF figures

@@ -228,6 +228,12 @@
 
   /* ---------- Tables (with a caption: figure.table) ---------- */
   .page figure.table { overflow-x: auto; }   /* a wide table scrolls on phones */
+  .page figure.table.sized { max-width: 100%; }   /* {: width="60%"}: centered, never wider than the column */
+  .page figure.media-row.sized, .page figure.media-slides.sized { max-width: 100%; }
+  @media (max-width: 600px) {
+    .page figure.table.sized { width: auto !important; }   /* phones: full width, so it isn't cramped */
+    .page figure.media-row.sized, .page figure.media-slides.sized { width: auto !important; }
+  }
   .page figure.table table { margin-bottom: 0.25rem; }
 
   /* ---------- Reading text: room between paragraphs, even edges ---------- */

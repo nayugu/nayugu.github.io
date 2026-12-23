@@ -13,10 +13,13 @@
 #            on every screen. A style line under them changes that:
 #              {: .slides}  one image at a time, with left/right arrows
 #              {: .stack}   side by side on computers, stacked on phones
+#              {: width="60%"}  the whole group at that width, centered
+#            (combine them: {: .stack width="60%"})
 #            ![Plots](plots.pdf#pages) shows every page of a PDF as slides
 #            (#pages=2-4 for some of them).
 #   Tables   An *italic line* after a table (with a blank line between)
-#            becomes the table's caption.
+#            becomes the table's caption. {: width="60%"} on the line right
+#            under the table sets its width (centered); phones show it full.
 #
 # You shouldn't need to edit this file.
 
@@ -140,16 +143,18 @@ module PageAuthoring
     IMG = %r{(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*</a>)?}
     # A caption is one italic line and nothing else (no second </em> inside).
     CAPTION = %r{<em>((?:(?!</em>).)*)</em>}m
-    IMAGE_PARA = %r{<p>\s*(#{IMG})\s*(?:(?:<br\s*/?>)?\s*#{CAPTION}\s*)?</p>}m
+    # One image, maybe with a style line under it ({: width="50%"}) and a
+    # caption: in the same paragraph, or (after a style line) the next one.
+    IMAGE_PARA = %r{<p((?:\s+[a-z-]+="[^"]*")*)>\s*(#{IMG})\s*(?:(?:<br\s*/?>)?\s*#{CAPTION}\s*)?</p>(?:(\s*)<p>\s*#{CAPTION}\s*</p>)?}m
     # Directly under the video (one line break); after a blank line it's a normal paragraph.
     VIDEO_CAPTION = %r{^(<video\b[^>]*>(?:(?!</video>).)*</video>)[ \t]*\n<p>\s*#{CAPTION}\s*</p>}m
-    # A table, then a paragraph that is only an italic line.
-    TABLE_CAPTION = %r{(<table\b(?:(?!</table>).)*</table>)\s*<p>\s*#{CAPTION}\s*</p>}m
+    # A table, then (optionally) a paragraph that is only an italic line.
+    TABLE_CAPTION = %r{(<table\b(?:(?!</table>).)*</table>)(?:\s*<p>\s*#{CAPTION}\s*</p>)?}m
 
     # A paragraph of two or more images (on one line, or on lines with no
     # blank line between), maybe with a style class from {: .slides} and a
     # caption: in the same paragraph, or (after a style line) the next one.
-    GROUP_PARA = %r{<p(?:\s+class="([^"]*)")?>\s*(#{IMG}(?:\s*(?:<br\s*/?>)?\s*#{IMG})+)\s*(?:(?:<br\s*/?>)?\s*#{CAPTION}\s*)?</p>(?:(\s*)<p>\s*#{CAPTION}\s*</p>)?}m
+    GROUP_PARA = %r{<p((?:\s+[a-z-]+="[^"]*")*)>\s*(#{IMG}(?:\s*(?:<br\s*/?>)?\s*#{IMG})+)\s*(?:(?:<br\s*/?>)?\s*#{CAPTION}\s*)?</p>(?:(\s*)<p>\s*#{CAPTION}\s*</p>)?}m
     PDF_PAGES = %r{<img\b[^>]*?\bsrc="([^"]+?\.pdf)#pages(?:=([0-9,\- ]+))?"[^>]*>}i
 
     module_function
@@ -161,40 +166,82 @@ module PageAuthoring
       html = html.gsub(PDF_PAGES) { pdf_pages(Regexp.last_match(0), Regexp.last_match(1), Regexp.last_match(2), doc) }
       html = html.gsub(GROUP_PARA) do
         m = Regexp.last_match
-        classes = m[1].to_s.split
+        attrs = m[1].to_s
+        classes = attrs[/\sclass="([^"]*)"/, 1].to_s.split
+        width = attrs[/\swidth="([^"]*)"/, 1]
         items = m[2].scan(IMG)
         caption = m[3]
         trailing = m[5]
         # A caption paragraph after a style line belongs to the group too.
-        if trailing && caption.nil? && !classes.empty?
+        if trailing && caption.nil? && (!classes.empty? || width)
           caption = trailing
           trailing = nil
         end
-        out = group(items, classes, caption)
+        out = group(items, classes, caption, width)
         trailing ? out + m[4].to_s + "<p><em>#{trailing}</em></p>" : out
       end
-      html = html.gsub(IMAGE_PARA) { figure(lazy(Regexp.last_match(1)), Regexp.last_match(2)) }
-      html = html.gsub(VIDEO_CAPTION) { figure(Regexp.last_match(1), Regexp.last_match(2)) }
-      html.gsub(TABLE_CAPTION) do
-        "<figure class=\"table\">#{Regexp.last_match(1)}<figcaption>#{Regexp.last_match(2).strip}</figcaption></figure>"
+      html = html.gsub(IMAGE_PARA) do
+        m = Regexp.last_match
+        attrs = m[1].to_s
+        img = m[2]
+        caption = m[3]
+        trailing = m[5]
+        width = attrs[/\swidth="([^"]*)"/, 1]
+        # A style line's width sizes the image itself, the same as writing
+        # {: width="50%"} right after it; a caption after a style line belongs
+        # to the image too.
+        img = sized(img.sub(/<img\b/, %(<img width="#{width}"))) if width && img !~ /\swidth="/
+        if trailing && caption.nil? && !attrs.strip.empty?
+          caption = trailing
+          trailing = nil
+        end
+        out = figure(lazy(img), caption)
+        trailing ? out + m[4].to_s + "<p><em>#{trailing}</em></p>" : out
       end
+      html = html.gsub(VIDEO_CAPTION) { figure(Regexp.last_match(1), Regexp.last_match(2)) }
+      html.gsub(TABLE_CAPTION) { table_figure(Regexp.last_match(1), Regexp.last_match(2)) }
+    end
+
+    # A table with a caption, a size ({: width="60%"} on the line under it), or
+    # both becomes a figure; a sized table is centered in the column (and
+    # full width on phones, where a narrower table would only be cramped).
+    def table_figure(table, caption)
+      width = table[/\A<table\b[^>]*?\swidth="([^"]+)"/, 1]
+      return table if caption.nil? && width.nil?
+
+      table = table.sub(/\A(<table\b[^>]*?)\swidth="[^"]+"/, '\\1')
+      style = ""
+      if width
+        width = "#{width}px" if width.match?(/\A\d+(\.\d+)?\z/)
+        style = %( style="width: #{width}; margin-left: auto; margin-right: auto")
+      end
+      cap = caption.to_s.strip.empty? ? "" : "<figcaption>#{caption.strip}</figcaption>"
+      %(<figure class="table#{width ? " sized" : ""}"#{style}>#{table}#{cap}</figure>)
     end
 
     # Side by side (a row) or one at a time (slides).
-    def group(items, classes, caption)
+    def group(items, classes, caption, width = nil)
       cap = caption.to_s.strip.empty? ? "" : "<figcaption>#{caption.strip}</figcaption>"
+      # {: width="60%"} on the style line: the whole group at that width,
+      # centered (phones show it full width).
+      sized = ""
+      if width
+        width = "#{width}px" if width.match?(/\A\d+(\.\d+)?\z/)
+        sized = %( style="width: #{width}; margin-left: auto; margin-right: auto")
+      end
       slides = classes.include?("slides") || items.any? { |i| i.include?('data-group="slides"') }
       if slides
         imgs = items.map { |i| i.sub(/\sloading="[^"]*"/, "") }
         prev = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         nxt = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        %(<figure class="media-slides" tabindex="0" aria-roledescription="slides"><div class="slides-stage">#{imgs.join}</div>) +
+        %(<figure class="media-slides#{width ? " sized" : ""}"#{sized} tabindex="0" aria-roledescription="slides"><div class="slides-stage">#{imgs.join}</div>) +
           %(<div class="slides-bar"><button type="button" class="slides-prev" aria-label="Previous">#{prev}</button>) +
           %(<span class="slides-count" aria-live="polite">1 / #{imgs.size}</span>) +
           %(<button type="button" class="slides-next" aria-label="Next">#{nxt}</button></div>#{cap}</figure>)
       else
         extra = classes.include?("stack") ? " stack" : ""
-        %(<figure class="media-row#{extra}"><div class="media-row-items" style="--n: #{items.size}">#{items.map { |i| lazy(i) }.join}</div>#{cap}</figure>)
+        extra += " sized" if width
+        %(<figure class="media-row#{extra}"#{sized}><div class="media-row-items" style="--n: #{items.size}">#{items.map { |i| lazy(i) }.join}</div>#{cap}</figure>)
       end
     end
 

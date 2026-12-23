@@ -116,6 +116,8 @@ TABLE (columns split by |; colons in the second row align them: :--- left,
   |:------------|----------:|
   | Baseline    | 13.15     |
   | Mine        | **7.08**  |
+  {: width="60%"}       (optional, right under the table: its width, centered;
+                         a number means pixels, e.g. {: width="420"})
 
   *What the table shows. Lower is better.*
 
@@ -143,6 +145,9 @@ STYLE LINE: a line right under the images changes how they show:
     {: .slides}   SLIDES: one at a time, with left/right arrows (or swipe)
     {: .stack}    side by side on a computer, stacked on a phone (for
                   pictures too detailed to shrink)
+    {: width="60%"}   the whole group at that width, centered (phones:
+                  full width). Combine: {: .stack width="60%"}
+  No spaces around = in a style line: {: width = "60%"} is silently ignored.
 
 SHORT CLIPS SIDE BY SIDE (videos can't go on an image line):
   {% include row.html images="a.mp4, b.mp4" caption="Optional caption." %}
