@@ -23,11 +23,11 @@ links:
      Listed under local_only in _config.yml: localhost:4000/projects/example/
      only, never on the live site. The cheat sheet is projects/_template/. -->
 
-<video src="sample-clip.mp4" autoplay muted loop playsinline></video>
+![The drone landing on the moving cart](sample-clip.mp4)
 *The teaser: one picture or 5–10 s of video, before any text, that shows the whole idea.*
 
 ```markdown
-<video src="demo.mp4" autoplay muted loop playsinline></video>
+![What it shows](demo.mp4)
 *Caption.*
 ```
 
@@ -124,23 +124,116 @@ A style line right under the images changes how they show. `{: .slides}` shows o
 {: .stack width="60%"}
 ```
 
-Short clips side by side (videos can't go on an image line):
+Short clips side by side go on one line, like images:
 
-{% include row.html images="sample-clip.mp4, sample-clip.mp4" caption="Two clips in a row play silently on loop, like a GIF." %}
+![First run](sample-clip.mp4) ![Second run](sample-clip.mp4)
+*Two clips in a row play silently on loop, like a GIF.*
 
-```liquid
-{% raw %}{% include row.html images="a.mp4, b.mp4" caption="Caption." %}{% endraw %}
+```markdown
+![First run](a.mp4) ![Second run](b.mp4)
+*Caption.*
 ```
+
+### Video, setting by setting
+
+A video is written like an image and plays silently on a loop while it's on screen, like a GIF. Settings go on the style line under it (or right after one video in a row, to set just that one). The clips below count the seconds, so you can see each setting work.
+
+**Speed.** `speed="2"` plays twice as fast; `0.5`, half as fast:
+
+![Normal speed](sample-timer.mp4) ![Twice as fast](sample-timer.mp4){: speed="2"}
+*Left: normal. Right: `speed="2"`, the same clip at twice the speed.*
+
+```markdown
+![Normal speed](timer.mp4) ![Twice as fast](timer.mp4){: speed="2"}
+*Caption.*
+```
+
+**A stretch of a clip.** `start` and `end`, in seconds, play only that part, looping within it, without editing the file:
+
+![Seconds two to four](sample-timer.mp4)
+{: start="2" end="4" width="60%"}
+*`start="2" end="4"`: only seconds 2 to 4, over and over.*
+
+```markdown
+![Seconds two to four](timer.mp4)
+{: start="2" end="4" width="60%"}
+*Caption.*
+```
+
+**Once.** `loop="no"` plays it through and stops on the last frame:
+
+![Played once](sample-timer.mp4)
+{: loop="no" width="60%"}
+*`loop="no"`: plays to 6 s, then stops.*
+
+```markdown
+![Played once](timer.mp4)
+{: loop="no" width="60%"}
+*Caption.*
+```
+
+**Click to play, with sound.** `autoplay="no"` waits for the reader and shows the play bar; sound is on (browsers never let sound start on its own, so videos that play by themselves are always silent). For narration or a talk:
+
+![A soft beep each second](sample-sound.mp4)
+{: autoplay="no" width="60%"}
+*`autoplay="no"`: press play to hear it. Add `muted="no"` only to say so explicitly; it's the default here.*
+
+```markdown
+![What it shows](talk.mp4)
+{: autoplay="no"}
+*Caption.*
+```
+
+**A poster.** `poster` is the picture shown before it plays, handy with `autoplay="no"`:
+
+![The clip, behind a poster](sample-timer.mp4)
+{: autoplay="no" poster="sample-poster.jpg" width="60%"}
+*`poster="sample-poster.jpg"`: shown until someone presses play.*
+
+```markdown
+![What it shows](demo.mp4)
+{: autoplay="no" poster="frame.jpg"}
+*Caption.*
+```
+
+**A play bar on a looping clip.** `controls="yes"` keeps the GIF-like playing but lets the reader pause, scrub, or go full screen:
+
+![Looping, with a play bar](sample-timer.mp4)
+{: controls="yes" width="60%"}
+*`controls="yes"`: still plays by itself, with the play bar showing.*
+
+```markdown
+![What it shows](demo.mp4)
+{: controls="yes"}
+*Caption.*
+```
+
+**Slides.** Videos and pictures can share a set of slides; the arrows move between them:
+
+![The timer](sample-timer.mp4) ![The flight](sample-clip.mp4) ![A still](sample-wide.jpg)
+{: .slides}
+*`{: .slides}` with two videos and a picture.*
+
+```markdown
+![The timer](timer.mp4) ![The flight](flight.mp4) ![A still](still.jpg)
+{: .slides}
+*Caption.*
+```
+
+Settings combine on one line, like `{: width="50%" speed="2" start="1" end="3"}`. With reduced motion turned on in the reader's settings, nothing plays by itself; every video shows a play bar instead.
 
 ### Where it fails
 
 Always show one failure. Above 1.5 m/s the cart leaves the camera's view before touchdown:
 
-<video class="manual" src="sample-clip.mp4" controls></video>
-*A video with `class="manual"` waits for a click instead of playing on its own (for narration).*
+![The cart leaving the camera's view](sample-clip.mp4)
+{: autoplay="no"}
+*`autoplay="no"`: waits for a click, with the play bar and sound (for narration).*
 
 ```markdown
-<video class="manual" src="talk.mp4" controls></video>
+![What it shows](talk.mp4)
+{: autoplay="no"}
+*Caption.*
 ```
 
 ## Approach
