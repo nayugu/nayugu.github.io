@@ -4,7 +4,7 @@
 # ================================================================
 #  1. Copy this whole folder and rename the copy, e.g. projects/drone-landing/
 #     (folders starting with _ like this one are never published).
-#  2. Add a card in _data/work.yml:
+#  2. Add a card in _data/work.yml (for a paper page, a Research entry):
 #        - title: "Drone Landing"
 #          summary: "One line about it."
 #          link: /projects/drone-landing/
@@ -17,7 +17,8 @@
 #        export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
 #        bundle exec jekyll serve --livereload
 #
-#  The example page (localhost:4000/projects/example/) shows all of it rendered.
+#  The exemplar (localhost:4000/projects/example/) shows all of it rendered;
+#  for a paper you led, see localhost:4000/projects/example-paper/.
 # ================================================================
 layout: project
 title: Drone Landing        # the browser-tab title
@@ -169,8 +170,9 @@ A PAPER YOU LED (first author, major contribution): the same page, plus
   The citation's colors: citation_colors: mono (default), earth, sky, melon
   or apple, set in _config.yml for the whole site, or in this page's front
   matter.
-  In _data/work.yml, give it a card with  label: "Paper · ICRA 2028"  and a
-  Research entry whose link: is this page. See projects/example-paper/.
+  In _data/work.yml, give it a Research entry whose link: is this page (no
+  card: its heading comes from that entry, and previous/next go between
+  research pages). See projects/example-paper/.
 
 APPENDIX (optional: a collapsed row at the very end, for deep-dive material
   like the full model, extra plots, or derivations; the words after

@@ -9,7 +9,7 @@
 {% if cwr_desc != "" %}
     <details class="course{% if cws_status == 'planned' %} course-planned{% endif %}" id="{{ c.subject | downcase }}{{ c.number }}">
       <summary class="course-row">
-        <span class="course-name">{{ c.subject }} {{ c.number }} {{ c.title }}{% if cw_grad and cwr_num >= cw_grad %}<span class="course-mark" title="Graduate-level course" aria-hidden="true">†</span><span class="visually-hidden"> (graduate-level)</span>{% endif %}</span>
+        <span class="course-name">{{ c.subject }} {{ c.number }} {{ c.title }}{% if cw_grad and cwr_num >= cw_grad %}{% include level-badge.html %}{% endif %}</span>
         <span class="course-when">{{ cws_label }}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </summary>
       <div class="course-about">{{ cwr_desc | markdownify }}
@@ -21,7 +21,7 @@
 {% else %}
     <div class="course{% if cws_status == 'planned' %} course-planned{% endif %}" id="{{ c.subject | downcase }}{{ c.number }}">
       <div class="course-row">
-        <span class="course-name">{{ c.subject }} {{ c.number }} {{ c.title }}{% if cw_grad and cwr_num >= cw_grad %}<span class="course-mark" title="Graduate-level course" aria-hidden="true">†</span><span class="visually-hidden"> (graduate-level)</span>{% endif %}</span>
+        <span class="course-name">{{ c.subject }} {{ c.number }} {{ c.title }}{% if cw_grad and cwr_num >= cw_grad %}{% include level-badge.html %}{% endif %}</span>
         <span class="course-when">{{ cws_label }}</span>
       </div>
     </div>

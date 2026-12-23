@@ -59,6 +59,10 @@ local_only:
   - projects/example
   - projects/example-2
   - projects/example-paper
+  - projects/example-3
+  - projects/example-paper-2
+  - projects/example-paper-3
+  - local
 
 local_navigation:
   # - name: "Work"

@@ -21,11 +21,24 @@
     {% for p in site.data.work.projects %}
       {% assign p_link = p.link | append: "/" | replace: "//", "/" %}
       {% if p_link == page.url %}
-        {% if p.image and og_img == nil %}
+        {% assign p_ext = p.image | split: "." | last | downcase %}
+        {% if p_ext == "mp4" or p_ext == "webm" or p_ext == "mov" or p_ext == "m4v" %}{% assign p_video = true %}{% else %}{% assign p_video = false %}{% endif %}
+        {% if p.image and og_img == nil and p_video == false %}
           {% assign first = p.image | slice: 0 %}
           {% if first == "/" or p.image contains "://" %}{% assign og_img = p.image %}{% else %}{% assign og_img = p_link | append: p.image %}{% endif %}
         {% endif %}
         {% unless og_desc %}{% assign og_desc = p.summary %}{% endunless %}
+      {% endif %}
+    {% endfor %}
+    {% comment %} A paper page takes its Research entry's picture and summary
+       (a Research picture is a path from the site's top folder). {% endcomment %}
+    {% for r in site.data.work.research %}
+      {% unless r.link %}{% continue %}{% endunless %}
+      {% assign r_link = r.link | append: "/" | replace: "//", "/" %}
+      {% if r_link == page.url %}
+        {% assign r_ext = r.image | split: "." | last | downcase %}
+        {% if r.image and og_img == nil %}{% unless r_ext == "mp4" or r_ext == "webm" or r_ext == "mov" or r_ext == "m4v" %}{% assign og_img = r.image %}{% endunless %}{% endif %}
+        {% unless og_desc %}{% assign og_desc = r.summary %}{% endunless %}
       {% endif %}
     {% endfor %}
     {% comment %} Nothing more specific: fall back to the site's description. {% endcomment %}
@@ -72,9 +85,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    {% comment %} On your local preview the icon gets an amber dot (files in local/, never published). {% endcomment %}
+    {% if jekyll.environment != "production" %}{% assign icon_dir = "/local" %}{% else %}{% assign icon_dir = "" %}{% endif %}
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ icon_dir }}/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ icon_dir }}/favicon.png">
+    <link rel="apple-touch-icon" href="{{ icon_dir }}/apple-touch-icon.png">
 
     <meta name="theme-color" content="{{ site.camino.theme.navbar }}">
 

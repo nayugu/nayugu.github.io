@@ -351,7 +351,8 @@
   }
   /* .main: outrank the theme's "images are 75% wide, centered" rule,
      so the picture fills the whole box (cropped to fit, never stretched) */
-  .main .card-thumb img {
+  .main .card-thumb img,
+  .main .card-thumb video {
     display: block;
     width: 100%;
     height: 100%;
@@ -561,16 +562,23 @@
   @media (max-width: 600px) {
     .course-row { flex-direction: column; gap: 0.15rem; }
   }
-  /* Graduate-level courses: a small footnote mark, explained under the title */
-  /* One size for the † in course rows and in the legend */
-  :root { --course-mark-size: calc(1.05rem * 0.9); }
-  .course-mark {
+  /* "G" badge for graduate-level courses (rows + the legend under the title) */
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
     position: relative;
-    top: -0.35em;          /* superscript without disturbing the line height */
-    margin-left: 0.2em;
-    font-size: var(--course-mark-size);
-    font-weight: 400;
-    color: var(--back-link);
+    top: -1px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--body-color, #212121); /* normal text color, dark or light per theme */
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    border-radius: 4px;
+    cursor: default;
   }
   /* Legend: under the page title, left-aligned */
   .page .project-header .course-legend {
@@ -578,7 +586,7 @@
     font-size: 0.9rem;
     color: var(--back-link);
   }
-  .course-legend span { font-size: var(--course-mark-size); margin-right: 0.15em; }
+  .course-legend .level-badge { margin: 0 4px 0 0; }
   .visually-hidden {
     position: absolute !important;
     width: 1px; height: 1px;

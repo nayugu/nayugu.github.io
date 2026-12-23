@@ -5,9 +5,11 @@ layout: default
   Wraps every project page: back link, title, summary, previous/next links,
   click-to-enlarge for images, and a table of contents (built from the
   page's ## headings; shown on wide screens when there are 3 or more).
-  The title and summary come from this project's card in _data/work.yml
-  (matched by link), so you only write them once. Previous/next follow the
-  order of the cards there (cards linking off-site are skipped).
+  The title and summary come from this page's entry in _data/work.yml
+  (matched by link): its project card, or for a paper page, its Research
+  entry. So you only write them once. Previous/next stay within the page's
+  own section, in the order written there: projects go to projects, papers
+  to papers (entries linking off-site are skipped).
   You shouldn't need to edit this file.
 {% endcomment %}
 {% assign card = nil %}
@@ -24,6 +26,24 @@ layout: default
   {% if p.link == page.url or link == page.url %}{% assign card = p %}{% endif %}
   {% unless card %}{% assign prev = p %}{% endunless %}
 {% endfor %}
+{% comment %} Not a project card? Then a paper page: look in Research (plus the
+   local-only sample entries on your local preview). {% endcomment %}
+{% assign pager_label = "More projects" %}
+{% unless card %}
+  {% assign prev = nil %}
+  {% assign pager_label = "More research" %}
+  {% assign research = site.data.work.research | default: "" %}
+  {% if research == "" %}{% assign research = "" | split: "," %}{% endif %}
+  {% if jekyll.environment != "production" and site.data.work.local_research %}{% assign research = research | concat: site.data.work.local_research %}{% endif %}
+  {% for p in research %}
+    {% unless p.link %}{% continue %}{% endunless %}
+    {% if p.link contains "://" %}{% continue %}{% endif %}
+    {% assign link = p.link | append: "/" | replace: "//", "/" %}
+    {% if card and next == nil %}{% assign next = p %}{% endif %}
+    {% if p.link == page.url or link == page.url %}{% assign card = p %}{% endif %}
+    {% unless card %}{% assign prev = p %}{% endunless %}
+  {% endfor %}
+{% endunless %}
 {% assign heading = card.title | default: page.title %}
 {% assign summary = page.summary | default: card.summary %}
 {% include style.html %}
@@ -94,10 +114,10 @@ layout: default
 
   {{ content }}
 
-  {% comment %} The end of the page: previous and next project (in the card
-     order of _data/work.yml, once there's more than one; the left/right
+  {% comment %} The end of the page: previous and next page in the same section
+     (projects or research, in the order of _data/work.yml; the left/right
      arrow keys go there too), and below them, the way back to all work. {% endcomment %}
-  <nav class="project-pager project-end" aria-label="More projects">
+  <nav class="project-pager project-end" aria-label="{{ pager_label }}">
     {% if card and prev %}
     <a class="pager-link prev" rel="prev" href="{{ prev.link | append: '/' | replace: '//', '/' | relative_url }}">
       <span class="pager-label"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</span>

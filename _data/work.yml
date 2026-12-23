@@ -23,20 +23,19 @@
 #              Leave it out for a plain gray box. Every thumbnail is
 #              shown as the same wide 16:9 box, cropped to fit; a wide
 #              picture (about 1600 x 900) fits best.
+#              A short .mp4 works too: it plays silently on loop, like a
+#              GIF (link previews then use the page's  image:  instead).
 #    image_position: (optional) Which part of the picture to keep when
 #              it's cropped: top, bottom, left, right, or center
 #              (the default). E.g.  image_position: top
 #    label:    (optional) A quiet line at the bottom of the card saying
-#              what kind of work it is, e.g. "Paper · ICRA 2028". Titles
+#              what kind of work it is, e.g. "Course project · CS 5330". Titles
 #              stay lined up whether or not a card has one.
 #    short_title: (optional) A shorter name for the previous/next links
 #              between projects, e.g. "LURN" for a long title. Without
 #              it, a long title is cut off with "…".
 #
-#  Research papers get a project page only when you're the first author
-#  with a major contribution: give it a card here (label: "Paper · venue")
-#  and a Research entry below whose link: is the page. For other papers,
-#  just a Research entry, linking to the lab's page or the paper.
+#  Papers don't get a card here: they go under RESEARCH below.
 #
 #  To add a project page: copy the folder projects/_template/,
 #  rename the copy (e.g. projects/my-thing/), then add a card below
@@ -54,14 +53,21 @@ projects:
 #  RESEARCH  (the list below the cards)
 # ------------------------------------------------------------
 #    title:    Paper title
-#    link:     (optional) Where the title and picture go: the project page
-#              if there is one (yours or the lab's), otherwise the paper.
+#    link:     (optional) Where the title and picture go: your own paper
+#              page, /projects/<folder-name>/, if you're the first author
+#              with a major contribution; otherwise the lab's page or the
+#              paper. Your own paper pages take their heading from this
+#              entry, and their previous/next go between research pages
+#              only (in the order written here).
 #    authors:  Author list. Put **two asterisks** around your name to bold
 #              it, and a * after names with equal contribution.
 #    venue:    Venue or status and year, e.g. "ICRA 2026" or "Under review"
 #    note:     (optional) An honor, shown in bold after the venue: "Oral"
 #    role:     (optional) One line on your part: what you did. On a paper
 #              with many authors, it's what readers most want to know.
+#    summary:  (optional) One line about the paper; also the text of the
+#              link preview when your paper page is shared.
+#    short_title: (optional) A shorter name for previous/next and phones
 #    image:    (optional) A small picture on the left: the paper's teaser
 #              figure works best. A path from the site's top folder, e.g.
 #              images/research/paper.jpg, or a short .mp4 loop. Shown as
@@ -84,42 +90,51 @@ research:
   # None yet. The Research section stays hidden until you add an entry here.
 
 # ------------------------------------------------------------
-#  LOCAL-ONLY CARDS  (your local preview only; never published)
+#  LOCAL-ONLY EXAMPLES  (your local preview only; never published)
 # ------------------------------------------------------------
-#  The two example pages, so you can try previous/next and the edge
-#  arrows on your computer. They come after your real projects.
+#  One exemplar per section that uses every field, plus two fillers each,
+#  so you can try previous/next (research also has a lab paper, linking
+#  off-site, to show a role line). They come after your real entries.
+#    Projects:  projects/example (exemplar), example-2, example-3
+#    Research:  projects/example-paper (exemplar), example-paper-2, -3
 # ------------------------------------------------------------
 
 local_projects:
-  - title: "GraspPrior: Learning Dexterous Grasps from Human Video"
-    short_title: "GraspPrior"
-    label: "Paper · Example Conference 2027"
-    summary: "Robot hands learn where and how to grasp from ordinary videos of people."
-    link: /projects/example-paper/
-    image: sample-wide.jpg
-  - title: "Example page"
-    summary: "Everything a project page can do. Only on your local preview."
+  - title: "Example project: landing a drone on a moving cart"
+    short_title: "Example project"
+    label: "Course project · CS 5330"
+    summary: "Every feature a project page has, laid out the standard way."
     link: /projects/example/
     image: sample-wide.jpg
-  - title: "A second example page, with a deliberately long title to test the navigation"
+    image_position: top
+  - title: "A second example project, with a deliberately long title to test the navigation"
     short_title: "Second example"
-    summary: "For trying navigation between projects. Only on your local preview."
+    summary: "Filler, for trying previous/next."
     link: /projects/example-2/
     image: sample-b.jpg
+  - title: "Third example project"
+    summary: "Filler, for trying previous/next."
+    link: /projects/example-3/
+    image: sample-a.jpg
 
-#  Sample research entries, to see the layout on your local preview.
 local_research:
   - title: "GraspPrior: Learning Dexterous Grasps from Human Video"
+    short_title: "GraspPrior"
     link: /projects/example-paper/      # your own page: you led this paper
-    authors: "**Nathan Gu**, A. Advisor"
+    authors: '**Nathan Gu**\*, A. Author\*, [B. Advisor](https://example.com)'   # \* shows a plain * (equal contribution)
     venue: "Example Conference 2027"
     note: "Oral"
+    role: "Led the project: built the method, ran every robot experiment, wrote the paper."
+    summary: "Robot hands learn where and how to grasp from ordinary videos of people."
     image: projects/example-paper/sample-wide.jpg
+    image_position: center
     links:
       - label: Paper
         url: https://arxiv.org/abs/0000.00000
       - label: Code
         url: https://github.com/nayugu
+      - label: Video
+        url: https://youtu.be/example
   - title: "An example paper from a lab, where you contributed a part"
     link: https://example.com           # the lab's project page
     authors: "A. Author, B. Author, **Nathan Gu**, C. Advisor"
@@ -131,17 +146,13 @@ local_research:
         url: https://arxiv.org/abs/0000.00000
       - label: Project page
         url: https://example.com
-  - title: "An example with a short video loop as its picture"
-    link: https://github.com/nayugu
-    authors: '**Nathan Gu**\*, A. Author\*, B. Author'   # \* shows a plain * (equal contribution)
-    venue: "Preprint, 2027"
-    role: "The * marks equal contribution. Videos play silently on loop, like a GIF."
-    image: projects/example/sample-clip.mp4
-    links:
-      - label: Paper
-        url: https://arxiv.org/abs/0000.00000
-      - label: Video
-        url: https://youtu.be/example
-  - title: "An example under review, with no picture or links yet"
-    authors: "A. Author, **Nathan Gu**, B. Author"
+  - title: "A second example paper, for trying previous/next"
+    short_title: "Second paper"
+    link: /projects/example-paper-2/
+    authors: "**Nathan Gu**, A. Advisor"
+    venue: "Example Workshop 2027"
+    image: projects/example/sample-clip.mp4   # a short video plays on loop, like a GIF
+  - title: "A third example paper"
+    link: /projects/example-paper-3/
+    authors: "**Nathan Gu**, A. Author, B. Advisor"
     venue: "Under review"
