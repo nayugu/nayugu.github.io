@@ -14,13 +14,13 @@ links:
 
 ## Overview
 
-The goal is to estimate depth from two images (a problem known as stereo) for cars and robots. Deep stereo methods are highly accurate but heavy. Classical methods are often used instead because they are very fast. However, they make predictable mistakes, and they don't tell you where, so a wrong depth reading looks exactly like a right one.
+The goal is to estimate depth from two images (a problem known as stereo) for cars and robots. Deep stereo methods are highly accurate but heavy. Classical methods are often used instead because they are very fast. However, they make predictable mistakes, and they don't tell you where, so an incorrect depth prediction can look exactly like a right one.
 
 This project leverages the fact that classical methods are mostly correct: instead of solving stereo from scratch, as deep stereo methods do, it *refines* the output of a classical method.
 
 LURN is a small network that refines a landmark classical method, SGM. Its corrected depth predictions have **46%** fewer large errors than SGM's. At the same time, it tells you which pixels are likely wrong: removing the 20% most uncertain pixels removes **92%** of its errors. LURN remains fast, adding only **6%** to SGM's runtime on a GPU.
 
-I completed this project solo, as a sophomore, in a [graduate computer vision course](/coursework.html#cs5330) that expected teams of two. It was selected as one of the four most innovative projects out of 48.
+I completed this project solo, as a sophomore, in a graduate [computer vision course](/coursework.html#cs5330) that expected teams of two. It was selected as one of the four most innovative projects out of 48.
 
 ## Results
 
@@ -33,8 +33,7 @@ LiDAR, comparing LURN with SGM both before and after its standard cleanup.
 {: width="90%"}
 *Figure 1. Two KITTI scenes. Middle rows: error of raw SGM, post-processed SGM, and LURN (warmer is larger). Bottom: pixels LURN fixed (blue) and broke (red).*
 
-LURN's predictions have visibly fewer errors than SGM's, and the bottom row
-shows it fixes far more pixels (blue) than it breaks (red).
+LURN's predictions have visibly fewer errors than SGM's, as we can see in the bottom row. It fixes far more pixels (in blue) than it breaks (in red).
 
 | Method | D1 (%) | bad-3 (%) | EPE (px) |
 |:---|---:|---:|---:|
@@ -45,8 +44,7 @@ shows it fixes far more pixels (blue) than it breaks (red).
 
 *Table 1: Errors on the KITTI 2015 validation split (43 scenes). D1 and bad-3: share of pixels that are badly wrong. EPE: average error in pixels. Lower is better.*
 
-LURN roughly halves the error of both raw and post-processed SGM, on every
-measure.
+On all three disparity metrics, LURN roughly halves the error of both raw and post-processed SGM.
 
 ### Does it know where it's wrong?
 
@@ -59,7 +57,7 @@ The middle row shows where LURN was actually wrong; the bottom row shows
 where it expected to be wrong. The two match closely.
 
 To measure this quantitatively, each method ranks pixels from least to most trustworthy, and
-AUSE measures how far that ranking is from a perfect one (lower is better).
+AUSE integrates how far that ranking is from a perfect answer into one number (lower is better).
 
 LURN's uncertainty $b$ comes far closer than SGM's left-right check: 0.22
 versus 0.52 pixels in average error, and 0.40 versus 2.65 points in badly
@@ -67,7 +65,7 @@ wrong pixels.
 
 ## Approach
 
-I designed LURN around three goals:
+LURN was designed around three goals:
 
 1. **Accurate, dense depth maps.** SGM is already right for about 85% of pixels, so rather than predicting depth from scratch, LURN only corrects what SGM gets wrong. The locality of those errors makes a CNN a natural choice.
 2. **Low computational cost.** This mainly comes from the premise: SGM has already done the expensive part, matching, so LURN skips it entirely. This allows LURN to stay small, at about 105k parameters.
@@ -88,9 +86,9 @@ LURN has three main limitations:
 
    *Figure 3. Error on a car's side, before (raw SGM, left) and after (LURN, right). Warmer = larger error. The mirror, correct before, is wrong after.*
 
-3. **Deep stereo methods are far more accurate.** RAFT-Stereo, for example, reaches 1.96% D1 on KITTI's test set, at a much higher computational cost.
+3. **Deep stereo methods are far more accurate.** RAFT-Stereo, for example, reaches 1.96% D1 on KITTI's test set, albeit at a much higher computational cost.
 
-Giving LURN the right image too could improve fine detail, since it could then check its corrections against both views. And the core idea, refining a fast but imperfect estimate and predicting where to trust it, isn't specific to stereo. Applying it to other per-pixel tasks, like optical flow or depth completion, is a natural next step.
+Giving LURN the right image too could improve fine detail, since it could then check its corrections against both views. Finally, the core idea, refining a fast but imperfect estimate and predicting where to trust it, is not specific to stereo. Applying it to other per-pixel tasks, like optical flow or depth completion, is a natural next step.
 
 {% appendix %}
 
