@@ -204,6 +204,12 @@
   }
   .page .pub-title { font-size: 1.08rem; font-weight: 600; line-height: 1.35; margin: -0.15rem 0 0.3rem; }
   .page .pub-title a { color: inherit !important; text-decoration: none !important; }
+  /* Keyboard focus on a research title: underlined, its links come up and its
+     picture eases forward, as under the mouse; no box around the text. */
+  .page .pub-title a:focus { outline: none; }
+  .page .pub-title a:focus-visible { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .pub:has(.pub-title a:focus-visible) .pub-thumb img,
+  .pub:has(.pub-title a:focus-visible) .pub-thumb video { transform: scale(1.025); }
   @media (hover: hover) {
     .page .pub-title a:hover { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   }
@@ -269,9 +275,16 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.1), 0 10px 28px rgba(0,0,0,0.1);
     }
   }
-  .card:focus-within {
-    outline: 2px solid var(--back-link);  /* keyboard focus: quiet gray, not blue */
-    outline-offset: 3px;
+  /* Selecting a card: a click or tap shows nothing extra (you're already on
+     your way to the page). With the keyboard (Tab), the card rises as it
+     does under the mouse, inside a soft glow (a light halo in dark mode),
+     so you can always see where you are without a harsh box. */
+  .card-title a:focus { outline: none; }
+  .card:has(.card-title a:focus-visible) {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--body-color) 10%, transparent),
+                0 0 24px 4px color-mix(in srgb, var(--body-color) 16%, transparent),
+                0 2px 6px rgba(0,0,0,0.08);
   }
   .card-title a {
     color: inherit !important;
