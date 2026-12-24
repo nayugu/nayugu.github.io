@@ -1,4 +1,9 @@
 <style>
+  /* Phones show text at exactly the sizes set here. Without this, an
+     iPhone may "autosize" some text, enlarging it unevenly: within one line,
+     text that can't wrap (like a course title's last word and its G badge)
+     can end up a different size from the words before it. */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* ---------- Theme colors ---------- */
   :root { --thumb-background: #e8e8ed; }
   @media (prefers-color-scheme: dark) {
