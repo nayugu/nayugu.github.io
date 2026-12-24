@@ -97,7 +97,11 @@
 
   @media (max-width: 600px) {
     .local-badge { display: none !important; }
-    nav.nav-header { justify-content: flex-start !important; }
+    /* Phones: the page links alone, centered. The light/dark switch is left
+       out here (the site follows the phone's own setting, and the switch is
+       still on the About and Work pages, where a choice carries over). */
+    nav.nav-header { justify-content: center !important; }
+    .theme-switch-wrap { display: none !important; }
     /* Phones: no floating icon. On a phone you read near the top of the
        screen, so nothing sits there while you scroll down. Like Safari and
        most reading apps, scrolling up a little brings the bar back (with
