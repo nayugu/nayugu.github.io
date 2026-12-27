@@ -336,8 +336,9 @@ module PageAuthoring
 
     # {: .compare} on two pictures: one over the other, divided by a hairline
     # with a round grip at its foot. Drag anywhere on the picture (or use the
-    # arrow keys) to move it. The two alt texts name the sides, in small gray
-    # text under the picture's edges.
+    # arrow keys) to move it; a small button in the corner enlarges it, still
+    # live. The two alt texts name the sides, in small gray text under the
+    # picture's edges.
     def compare(items, cap, width, sized)
       before, after = items.map { |i| i.sub(/\sloading="[^"]*"/, "") }
       label = ->(img) { img[/\salt="([^"]*)"/, 1].to_s }
@@ -346,6 +347,9 @@ module PageAuthoring
       grip = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' \
              '<path d="M6 4L2.5 8 6 12M10 4l3.5 4-3.5 4" stroke="currentColor" stroke-width="1.6" ' \
              'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      zoom = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' \
+             '<path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" stroke="currentColor" ' \
+             'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
       labels = a.empty? && b.empty? ? "" :
         %(<div class="compare-labels" aria-hidden="true"><span class="compare-label-before">#{a}</span>) +
         %(<span class="compare-label-after">#{b}</span></div>)
@@ -353,7 +357,8 @@ module PageAuthoring
         %(<div class="compare" role="slider" tabindex="0" aria-label="#{name.empty? ? "Comparison" : "Compare #{name}"}" ) +
         %(aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--pos: 50%">) +
         %(<div class="compare-after">#{after}</div><div class="compare-before">#{before}</div>) +
-        %(<span class="compare-line" aria-hidden="true"><span class="compare-grip">#{grip}</span></span></div>#{labels}#{cap}</figure>)
+        %(<span class="compare-line" aria-hidden="true"><span class="compare-grip">#{grip}</span></span>) +
+        %(<button type="button" class="compare-zoom" aria-label="Enlarge" title="Enlarge">#{zoom}</button></div>#{labels}#{cap}</figure>)
     end
 
     # ![Plots](plots.pdf#pages) -> one image per page (#pages=2-4: some pages),

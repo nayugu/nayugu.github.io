@@ -292,12 +292,42 @@ layout: default
   function close() {
     box.classList.remove("open");
     document.documentElement.classList.remove("lightbox-open");
-    hideTimer = setTimeout(function () { box.hidden = true; big.removeAttribute("src"); }, 200);
+    hideTimer = setTimeout(function () {
+      box.hidden = true; big.removeAttribute("src");
+      box.querySelectorAll(".compare, .compare-labels").forEach(function (el) { el.remove(); });
+      big.hidden = false;
+    }, 200);
     if (opener) { opener.focus({ preventScroll: true }); }
+  }
+  // A comparison's corner button opens it enlarged, still live: the line
+  // starts where you left it, and you keep dragging at full size.
+  function openCompare(button) {
+    var fig = button.closest("figure");
+    var c = fig.querySelector(".compare");
+    clearTimeout(hideTimer);
+    box.querySelectorAll(".compare, .compare-labels").forEach(function (el) { el.remove(); });
+    opener = button;
+    var copy = c.cloneNode(true);
+    big.hidden = true;
+    big.parentNode.insertBefore(copy, cap);
+    var labels = fig.querySelector(".compare-labels");
+    if (labels) { big.parentNode.insertBefore(labels.cloneNode(true), cap); }
+    var fc = fig.querySelector("figcaption");
+    cap.innerHTML = fc ? fc.innerHTML : "";
+    cap.hidden = !fc;
+    var start = parseFloat(c.getAttribute("aria-valuenow")) || 50;
+    if (window.initCompare) { window.initCompare(copy, start); }
+    copy.addEventListener("click", function (e) { e.stopPropagation(); });   // dragging doesn't close it
+    box.hidden = false;
+    document.documentElement.classList.add("lightbox-open");
+    requestAnimationFrame(function () { box.classList.add("open"); });
+    copy.focus();
   }
 
   document.addEventListener("click", function (e) {
     if (e.target.matches(".page figure img.zoomable")) { open(e.target); }
+    var zb = e.target.closest && e.target.closest(".page .compare-zoom");
+    if (zb) { e.preventDefault(); openCompare(zb); }
   });
   document.addEventListener("keydown", function (e) {
     if (!box.hidden && e.key === "Escape") { close(); }

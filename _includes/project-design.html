@@ -452,7 +452,7 @@
     margin: 0 auto;
     border-radius: 12px;
     cursor: ew-resize;
-    touch-action: pan-y;          /* a sideways drag moves the line; scrolling still works */
+    touch-action: pan-y pinch-zoom;   /* a sideways drag moves the line; scrolling and pinching still work */
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -503,9 +503,43 @@
     transition: transform 0.15s ease;
   }
   .compare.dragging .compare-grip { transform: translateX(-50%) scale(1.08); }
+  /* The enlarge button: the same small solid circle, in the top-right corner */
+  .compare-zoom {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #1d1d1f;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    cursor: zoom-in;
+  }
+  .compare-zoom:focus-visible { outline: 2px solid var(--back-link); outline-offset: 2px; }
+  .lightbox .compare-zoom { display: none; }   /* already enlarged */
   @media (hover: hover) {
-    .compare-grip { opacity: 0; transition: opacity 0.25s ease, transform 0.15s ease; }
-    .compare:is(:hover, :focus-visible, .dragging) .compare-grip { opacity: 1; }
+    .compare-grip, .compare-zoom { opacity: 0; transition: opacity 0.25s ease, transform 0.15s ease; }
+    .compare:is(:hover, :focus-visible, :focus-within, .dragging) :is(.compare-grip, .compare-zoom) { opacity: 1; }
+    .lightbox .compare .compare-grip { opacity: 1; }   /* enlarged: the grip stays */
+  }
+  /* Enlarged, in the same dark view as other pictures: as large as fits */
+  .lightbox .compare {
+    width: min(96vw, calc((96vh - 6.5rem) * var(--ratio, 1.5)));
+    max-width: none;
+    border-radius: 8px;
+    cursor: ew-resize;
+  }
+  .main .lightbox .compare img { transform: none !important; }
+  .lightbox .compare-labels {
+    width: min(96vw, calc((96vh - 6.5rem) * var(--ratio, 1.5)));
+    max-width: none;
+    color: #a1a1a6;
   }
   .compare:focus-visible { outline: 2px solid var(--back-link); outline-offset: 3px; }
   .compare-labels {
@@ -776,55 +810,59 @@
 
   // Compare: drag anywhere on the picture (or click a spot, or use the arrow
   // keys) to move the line. The side you're seeing more of names itself a
-  // little darker underneath.
-  document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".compare").forEach(function (c) {
-      var fig = c.closest("figure");
-      var lb = fig && fig.querySelector(".compare-label-before");
-      var la = fig && fig.querySelector(".compare-label-after");
-      var pos = 50;
-      function set(p) {
-        pos = Math.max(0, Math.min(100, p));
-        c.style.setProperty("--pos", pos + "%");
-        c.setAttribute("aria-valuenow", Math.round(pos));
-        c.setAttribute("aria-valuetext", Math.round(pos) + "%");
-        if (lb) { lb.style.setProperty("--weight", 0.55 + 0.45 * pos / 100); }
-        if (la) { la.style.setProperty("--weight", 0.55 + 0.45 * (100 - pos) / 100); }
-      }
-      function fromPointer(e) {
-        var r = c.getBoundingClientRect();
-        set((e.clientX - r.left) / r.width * 100);
-      }
-      var dragging = false;
-      c.addEventListener("pointerdown", function (e) {
-        if (e.button !== undefined && e.button !== 0) { return; }
-        dragging = true;
-        c.classList.add("dragging");
-        try { c.setPointerCapture(e.pointerId); } catch (err) {}
-        fromPointer(e);
-      });
-      c.addEventListener("pointermove", function (e) { if (dragging) { fromPointer(e); } });
-      function stop() { dragging = false; c.classList.remove("dragging"); }
-      c.addEventListener("pointerup", stop);
-      c.addEventListener("pointercancel", stop);
-      c.addEventListener("keydown", function (e) {
-        var step = e.shiftKey ? 10 : 2;
-        var keys = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
-        if (e.key in keys) { set(pos + keys[e.key]); e.preventDefault(); }
-        else if (e.key === "Home") { set(0); e.preventDefault(); }
-        else if (e.key === "End") { set(100); e.preventDefault(); }
-      });
-      var base = c.querySelector(".compare-after img");
-      function ratio() {
-        if (base && base.naturalWidth) {
-          var r = base.naturalWidth / base.naturalHeight;
-          c.style.setProperty("--ratio", r);
-          if (fig) { fig.style.setProperty("--ratio", r); }
-        }
-      }
-      if (base) { if (base.complete) { ratio(); } else { base.addEventListener("load", ratio); } }
-      set(50);
+  // little darker underneath. (window.initCompare also sets up the enlarged
+  // copy the corner button opens.)
+  window.initCompare = function (c, start) {
+    var fig = c.closest("figure");
+    var lb = fig && fig.querySelector(".compare-label-before");
+    var la = fig && fig.querySelector(".compare-label-after");
+    var pos = 50;
+    function set(p) {
+      pos = Math.max(0, Math.min(100, p));
+      c.style.setProperty("--pos", pos + "%");
+      c.setAttribute("aria-valuenow", Math.round(pos));
+      c.setAttribute("aria-valuetext", Math.round(pos) + "%");
+      if (lb) { lb.style.setProperty("--weight", 0.55 + 0.45 * pos / 100); }
+      if (la) { la.style.setProperty("--weight", 0.55 + 0.45 * (100 - pos) / 100); }
+    }
+    function fromPointer(e) {
+      var r = c.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    }
+    var dragging = false;
+    c.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button !== 0) { return; }
+      if (e.target.closest(".compare-zoom")) { return; }   // the enlarge button isn't a drag
+      dragging = true;
+      c.classList.add("dragging");
+      try { c.setPointerCapture(e.pointerId); } catch (err) {}
+      fromPointer(e);
     });
+    c.addEventListener("pointermove", function (e) { if (dragging) { fromPointer(e); } });
+    function stop() { dragging = false; c.classList.remove("dragging"); }
+    c.addEventListener("pointerup", stop);
+    c.addEventListener("pointercancel", stop);
+    c.addEventListener("keydown", function (e) {
+      if (e.target !== c) { return; }
+      var step = e.shiftKey ? 10 : 2;
+      var keys = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
+      if (e.key in keys) { set(pos + keys[e.key]); e.preventDefault(); }
+      else if (e.key === "Home") { set(0); e.preventDefault(); }
+      else if (e.key === "End") { set(100); e.preventDefault(); }
+    });
+    var base = c.querySelector(".compare-after img");
+    function ratio() {
+      if (base && base.naturalWidth) {
+        var r = base.naturalWidth / base.naturalHeight;
+        c.style.setProperty("--ratio", r);
+        if (fig) { fig.style.setProperty("--ratio", r); }
+      }
+    }
+    if (base) { if (base.complete) { ratio(); } else { base.addEventListener("load", ratio); } }
+    set(start === undefined ? 50 : start);
+  };
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".page .compare").forEach(function (c) { window.initCompare(c); });
   });
 
   // These run once the page's content exists (this script is in the head).
