@@ -155,6 +155,9 @@ STYLE LINE: a line right under the images changes how they show:
     {: .slides}   SLIDES: one at a time, with left/right arrows (or swipe)
     {: .stack}    side by side on a computer, stacked on a phone (for
                   pictures too detailed to shrink)
+    {: .compare}  COMPARE (two pictures of the same size): one over the
+                  other, with a line to drag between them; each alt text
+                  names its side
     {: width="60%"}   the whole group at that width, centered (phones:
                   full width). Combine: {: .stack width="60%"}
   No spaces around = in a style line: {: width = "60%"} is silently ignored.

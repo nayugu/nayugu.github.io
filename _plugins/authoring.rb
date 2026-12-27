@@ -13,6 +13,8 @@
 #            on every screen. A style line under them changes that:
 #              {: .slides}  one image at a time, with left/right arrows
 #              {: .stack}   side by side on computers, stacked on phones
+#              {: .compare} two pictures, one over the other, with a line
+#                           to drag between them (each alt text labels a side)
 #              {: width="60%"}  the whole group at that width, centered
 #            (combine them: {: .stack width="60%"})
 #            ![Plots](plots.pdf#pages) shows every page of a PDF as slides
@@ -315,7 +317,9 @@ module PageAuthoring
         sized = %( style="width: #{width}; margin-left: auto; margin-right: auto")
       end
       slides = classes.include?("slides") || items.any? { |i| i.include?('data-group="slides"') }
-      if slides
+      if classes.include?("compare") && items.size == 2
+        compare(items, cap, width, sized)
+      elsif slides
         imgs = items.map { |i| i.sub(/\sloading="[^"]*"/, "") }
         prev = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         nxt = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -328,6 +332,28 @@ module PageAuthoring
         extra += " sized" if width
         %(<figure class="media-row#{extra}"#{sized}><div class="media-row-items" style="--n: #{items.size}">#{items.map { |i| lazy(i) }.join}</div>#{cap}</figure>)
       end
+    end
+
+    # {: .compare} on two pictures: one over the other, divided by a hairline
+    # with a round grip at its foot. Drag anywhere on the picture (or use the
+    # arrow keys) to move it. The two alt texts name the sides, in small gray
+    # text under the picture's edges.
+    def compare(items, cap, width, sized)
+      before, after = items.map { |i| i.sub(/\sloading="[^"]*"/, "") }
+      label = ->(img) { img[/\salt="([^"]*)"/, 1].to_s }
+      a, b = label.(before), label.(after)
+      name = [a, b].reject(&:empty?).join(" and ")
+      grip = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' \
+             '<path d="M6 4L2.5 8 6 12M10 4l3.5 4-3.5 4" stroke="currentColor" stroke-width="1.6" ' \
+             'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      labels = a.empty? && b.empty? ? "" :
+        %(<div class="compare-labels" aria-hidden="true"><span class="compare-label-before">#{a}</span>) +
+        %(<span class="compare-label-after">#{b}</span></div>)
+      %(<figure class="media-compare#{width ? " sized" : ""}"#{sized}>) +
+        %(<div class="compare" role="slider" tabindex="0" aria-label="#{name.empty? ? "Comparison" : "Compare #{name}"}" ) +
+        %(aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--pos: 50%">) +
+        %(<div class="compare-after">#{after}</div><div class="compare-before">#{before}</div>) +
+        %(<span class="compare-line" aria-hidden="true"><span class="compare-grip">#{grip}</span></span></div>#{labels}#{cap}</figure>)
     end
 
     # ![Plots](plots.pdf#pages) -> one image per page (#pages=2-4: some pages),

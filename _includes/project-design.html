@@ -431,6 +431,99 @@
   }
   .appendix-close:focus-visible { outline: 2px solid var(--back-link); outline-offset: 2px; }
 
+  /* ---------- Compare: {: .compare} on two pictures ----------
+     Quiet, like the rest of the page: the second picture lies under the
+     first, divided by a single hairline. Drag anywhere on the picture (or
+     click a spot, or use the arrow keys) to move it. A round grip sits at
+     the line's foot, out of the subject's way: with a mouse it appears
+     only while you point at the picture, the way a video's controls do,
+     and at rest there's just the line; on a touch screen it always shows.
+     The two names sit under the picture's left and right edges, in small
+     caption gray; the side you're seeing more of reads a little darker. */
+  .page figure.media-compare { width: 100%; }
+  .page figure.media-compare.sized { max-width: 100%; }
+  .compare {
+    position: relative;
+    overflow: hidden;
+    /* like other pictures, a tall comparison shrinks to stay within
+       min(480px, 60% of the screen) in height (--ratio is set from the
+       picture), centered */
+    max-width: calc(min(480px, 60vh) * var(--ratio, 100));
+    margin: 0 auto;
+    border-radius: 12px;
+    cursor: ew-resize;
+    touch-action: pan-y;          /* a sideways drag moves the line; scrolling still works */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .compare img {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .compare-before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .compare-before img { height: 100% !important; object-fit: cover; }
+  /* one hairline: white, edged by a faint dark line so it holds on light pictures */
+  .compare-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 1px;
+    transform: translateX(-0.5px);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.18), -1px 0 0 rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+  }
+  .compare-grip {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #1d1d1f;
+    background: #fff;             /* fully solid: the line never shows through it */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    transition: transform 0.15s ease;
+  }
+  .compare.dragging .compare-grip { transform: translateX(-50%) scale(1.08); }
+  @media (hover: hover) {
+    .compare-grip { opacity: 0; transition: opacity 0.25s ease, transform 0.15s ease; }
+    .compare:is(:hover, :focus-visible, .dragging) .compare-grip { opacity: 1; }
+  }
+  .compare:focus-visible { outline: 2px solid var(--back-link); outline-offset: 3px; }
+  .compare-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: calc(min(480px, 60vh) * var(--ratio, 100));
+    margin: 0.5rem auto 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--back-link);
+  }
+  .compare-labels span { opacity: var(--weight, 1); transition: opacity 0.2s ease; }
+  .compare-label-after { text-align: right; }
+  @media (prefers-reduced-motion: reduce) {
+    .compare-labels span, .compare-grip { transition: none; }
+  }
+
   /* After the appendix row, its line is enough: no second divider */
   .appendix + .project-end { border-top: 0; margin-top: 2.5rem; padding-top: 0; }
   /* The end of the page is the biggest break on it: as much room as a new
@@ -678,6 +771,59 @@
           v.currentTime = start;               // after looping back to 0
         }
       });
+    });
+  });
+
+  // Compare: drag anywhere on the picture (or click a spot, or use the arrow
+  // keys) to move the line. The side you're seeing more of names itself a
+  // little darker underneath.
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".compare").forEach(function (c) {
+      var fig = c.closest("figure");
+      var lb = fig && fig.querySelector(".compare-label-before");
+      var la = fig && fig.querySelector(".compare-label-after");
+      var pos = 50;
+      function set(p) {
+        pos = Math.max(0, Math.min(100, p));
+        c.style.setProperty("--pos", pos + "%");
+        c.setAttribute("aria-valuenow", Math.round(pos));
+        c.setAttribute("aria-valuetext", Math.round(pos) + "%");
+        if (lb) { lb.style.setProperty("--weight", 0.55 + 0.45 * pos / 100); }
+        if (la) { la.style.setProperty("--weight", 0.55 + 0.45 * (100 - pos) / 100); }
+      }
+      function fromPointer(e) {
+        var r = c.getBoundingClientRect();
+        set((e.clientX - r.left) / r.width * 100);
+      }
+      var dragging = false;
+      c.addEventListener("pointerdown", function (e) {
+        if (e.button !== undefined && e.button !== 0) { return; }
+        dragging = true;
+        c.classList.add("dragging");
+        try { c.setPointerCapture(e.pointerId); } catch (err) {}
+        fromPointer(e);
+      });
+      c.addEventListener("pointermove", function (e) { if (dragging) { fromPointer(e); } });
+      function stop() { dragging = false; c.classList.remove("dragging"); }
+      c.addEventListener("pointerup", stop);
+      c.addEventListener("pointercancel", stop);
+      c.addEventListener("keydown", function (e) {
+        var step = e.shiftKey ? 10 : 2;
+        var keys = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
+        if (e.key in keys) { set(pos + keys[e.key]); e.preventDefault(); }
+        else if (e.key === "Home") { set(0); e.preventDefault(); }
+        else if (e.key === "End") { set(100); e.preventDefault(); }
+      });
+      var base = c.querySelector(".compare-after img");
+      function ratio() {
+        if (base && base.naturalWidth) {
+          var r = base.naturalWidth / base.naturalHeight;
+          c.style.setProperty("--ratio", r);
+          if (fig) { fig.style.setProperty("--ratio", r); }
+        }
+      }
+      if (base) { if (base.complete) { ratio(); } else { base.addEventListener("load", ratio); } }
+      set(50);
     });
   });
 

@@ -145,6 +145,20 @@ A style line right under a group of images changes how it shows. `{: .slides}` s
 {: .stack width="60%"}
 *`{: .stack width="60%"}`: side by side here, stacked on a phone.*
 
+### Compare
+
+`{: .compare}` lays two same-size pictures one over the other, divided by a line you drag (or click a spot, or click the figure and use the arrow keys). Each picture's alt text names its side, underneath:
+
+![Without prediction](sample-a.jpg) ![With prediction](sample-b.jpg)
+{: .compare}
+*Drag to compare.*
+
+```markdown
+![Before](before.jpg) ![After](after.jpg)
+{: .compare}
+*Caption.*
+```
+
 ### Tables
 
 Columns are split by `|`. Colons in the second row align a column: `:---` left, `---:` right (use right for numbers). An italic line after a blank line is the caption. A size line right under the table makes it narrower and centered; phones still show it full width.

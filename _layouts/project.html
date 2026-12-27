@@ -232,7 +232,7 @@ layout: default
   var cap = box.querySelector("figcaption");
   var opener = null;
   var hideTimer = null;
-  var images = document.querySelectorAll(".page figure img");
+  var images = document.querySelectorAll(".page figure:not(.media-compare) img");   // a comparison is dragged, not enlarged
 
   function mark(img) {
     var ok = !img.closest("a") &&
